@@ -21,6 +21,16 @@ const screenshotsOf = (p: IProject): IProjectScreenshot[] =>
 
 const hasLink = (url?: string) => !!url && url !== '#';
 
+// Compare the real host, not a substring (CodeQL js/incomplete-url-substring-sanitization).
+const isGooglePlay = (url?: string) => {
+  if (!url) return false;
+  try {
+    return new URL(url).hostname === 'play.google.com';
+  } catch {
+    return false;
+  }
+};
+
 // ─── Lightbox ────────────────────────────────────────────────────────────────
 const Lightbox: React.FC<{ gallery: Gallery; onClose: () => void }> = ({ gallery, onClose }) => {
   const [index, setIndex] = useState(gallery.index);
@@ -228,7 +238,7 @@ const ProjectLinks: React.FC<{ project: IProject }> = ({ project }) => (
     {hasLink(project.liveUrl) && (
       <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
         <FiExternalLink className="w-3.5 h-3.5" />
-        {project.liveUrl!.includes('play.google.com') ? 'Google Play' : 'Ver en vivo'}
+        {isGooglePlay(project.liveUrl) ? 'Google Play' : 'Ver en vivo'}
       </a>
     )}
     {hasLink(project.githubUrl) && (
@@ -245,7 +255,7 @@ type ProjectKind = { label: string; className: string };
 
 // Where the project comes from, shown as a badge on the image (like a status pill).
 const kindOf = (p: IProject): ProjectKind => {
-  if (p.liveUrl?.includes('play.google.com')) {
+  if (isGooglePlay(p.liveUrl)) {
     return { label: 'En Google Play', className: 'bg-emerald-500/90 text-white' };
   }
   if (/ISTPET|Instituto/i.test(p.client)) {
