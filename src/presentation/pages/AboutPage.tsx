@@ -1,139 +1,128 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  FiServer, FiMonitor, FiCpu, FiLayers, FiMapPin,
-  FiZap, FiShield, FiGithub, FiLinkedin
+  FiArrowRight, FiCompass, FiGitPullRequest, FiFeather, FiFileText, FiGithub, FiLinkedin, FiMapPin,
 } from 'react-icons/fi';
 import { SiTwitch } from 'react-icons/si';
 import { getPortfolioData } from '@application/useCases/portfolio/getPortfolioData';
 import { AudioVisualizer } from '@presentation/features/about/AudioVisualizer';
 import { GithubActivity } from '@presentation/features/about/GithubActivity';
-import { RevealText } from '@presentation/components/ui/RevealText';
 import { LiveClock } from '@presentation/components/ui/LiveClock';
 import { SEO } from '@presentation/components/ui/SEO';
 
 const musicTasteSearchTerms = ['lofi hip hop', 'synthwave'];
 
-const fadeUpVariant = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 100, damping: 15 } }
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 90, damping: 18 } },
 };
 
-const staggerContainer = {
+const stagger = {
   hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 }
-  }
+  show: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
+
+// One icon per "how I work" item, in the same order as aboutPage.how in the locale files.
+const HOW_ICONS = [FiCompass, FiGitPullRequest, FiFeather, FiFileText];
+
+interface TitledItem { title: string; desc: string }
+interface TimelineItem { period: string; title: string; place: string; desc: string }
 
 export const AboutPage: React.FC = () => {
   const { t } = useTranslation();
-  const { personal, skills } = getPortfolioData();
+  const { personal } = getPortfolioData();
+  const list = <T,>(key: string) => t(key, { returnObjects: true }) as unknown as T[];
+
+  const story = list<string>('aboutPage.story');
+  const how = list<TitledItem>('aboutPage.how');
+  const timeline = list<TimelineItem>('aboutPage.timeline');
+  const interests = list<string>('aboutPage.interests');
+
+  const facts: Array<[string, React.ReactNode]> = [
+    [t('aboutPage.facts.location'), (
+      <span className="flex items-center gap-1">
+        <FiMapPin className="w-3.5 h-3.5 text-[var(--theme-accent)]" /> Quito, Ecuador
+      </span>
+    )],
+    [t('aboutPage.facts.localTime'), <LiveClock timeZone="America/Guayaquil" utcLabel="UTC-5" />],
+    [t('aboutPage.facts.role'), t('aboutPage.facts.roleValue')],
+    [t('aboutPage.facts.languages'), t('aboutPage.facts.languagesValue')],
+    [t('aboutPage.facts.education'), t('aboutPage.facts.educationValue')],
+    [t('aboutPage.facts.openTo'), t('aboutPage.facts.openToValue')],
+  ];
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-28 md:pt-36 pb-24">
-      <SEO
-        title="Sobre Mí — Anthony Pilatasig"
-        description="Desarrollador Full Stack y docente en Quito, Ecuador. Cómo trabajo, qué valoro al escribir código y qué hago fuera del trabajo."
-      />
-      {/* Header */}
-      <motion.div 
-        initial={{ opacity: 0, y: -16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-14 border-b border-[var(--theme-border)] pb-8"
-      >
-        <div>
-          <span className="section-index">04 / {t('about.badge')}</span>
-          <h1 className="text-4xl md:text-6xl font-sans font-semibold text-[var(--theme-ink)] tracking-tight">
-            {t('about.title')}
-          </h1>
-          <p className="text-sm font-mono text-[var(--theme-ink-muted)] mt-2">
-            Desarrollador Full Stack y docente en Quito, Ecuador.
-          </p>
-        </div>
-      </motion.div>
+      <SEO title={t('aboutPage.seoTitle')} description={t('aboutPage.seoDesc')} />
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start mb-16">
-        {/* Main Bio & Story */}
-        <motion.div 
-          initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={fadeUpVariant}
-          className="md:col-span-8 space-y-6"
-        >
-          <h2 className="text-2xl font-light text-[var(--theme-ink)] leading-snug">
-            <RevealText text={t('about.mainTitle')} stagger={25} />
-          </h2>
+      {/* ─── Header ─── */}
+      <motion.header initial="hidden" animate="show" variants={stagger} className="max-w-3xl mb-14">
+        <motion.span variants={fadeUp} className="section-index">{t('aboutPage.badge')}</motion.span>
+        <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl font-semibold tracking-tight text-[var(--theme-ink)]">
+          {t('aboutPage.title')}
+        </motion.h1>
+        <motion.p variants={fadeUp} className="mt-4 text-base md:text-lg text-[var(--theme-ink-muted)] leading-relaxed">
+          {t('aboutPage.lead')}
+        </motion.p>
+      </motion.header>
 
-          <div className="space-y-4 text-sm text-[var(--theme-ink-muted)] leading-relaxed font-light">
-            <p>{t('about.bio1')}</p>
-            <p>{t('about.bio2')}</p>
-            <p>{t('about.bio3')}</p>
-          </div>
-
-          {/* Core Values & Security — one consolidated card instead of two boxes */}
-          <div className="editorial-card p-4 rounded-xl border border-[var(--theme-border)] divide-y divide-[var(--theme-border)] pt-2">
-            <div className="pb-3 space-y-1.5">
-              <h4 className="text-[var(--theme-accent)] uppercase font-mono text-xs font-semibold flex items-center gap-1.5">
-                <FiZap className="w-3.5 h-3.5" />
-                <span>{t('about.valuesTitle')}</span>
-              </h4>
-              <p className="text-xs text-[var(--theme-ink-muted)] font-light leading-relaxed">
-                Clean Code, desacoplamiento estricto, pruebas automatizadas y mantenibilidad a largo plazo sin deuda técnica oculta.
-              </p>
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start mb-20">
+        {/* ─── Story, how I work, outside of code ─── */}
+        <div className="md:col-span-8 space-y-14">
+          <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} variants={fadeUp}>
+            <h2 className="text-2xl font-semibold text-[var(--theme-ink)] mb-5">{t('aboutPage.storyTitle')}</h2>
+            <div className="space-y-4 text-[15px] text-[var(--theme-ink-muted)] leading-relaxed">
+              {story.map((p) => <p key={p}>{p}</p>)}
             </div>
-            <div className="pt-3 space-y-1.5">
-              <h4 className="text-red-500 uppercase font-mono text-xs font-semibold flex items-center gap-1.5">
-                <FiShield className="w-3.5 h-3.5" />
-                <span>{t('about.securityTitle')}</span>
-              </h4>
-              <p className="text-xs text-[var(--theme-ink-muted)] font-light leading-relaxed">
-                Autenticación con JWT, contraseñas con hashing, permisos por rol y registro de cambios importantes.
-              </p>
-            </div>
-          </div>
+          </motion.section>
 
-          {/* Passions: Game Dev, Streaming — kept understated on purpose */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.4 }}
-            className="editorial-card p-5 rounded-xl space-y-3 mt-4 border border-[var(--theme-border)]"
+          <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
+            <motion.h2 variants={fadeUp} className="text-2xl font-semibold text-[var(--theme-ink)] mb-5">
+              {t('aboutPage.howTitle')}
+            </motion.h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {how.map((item, i) => {
+                const Icon = HOW_ICONS[i % HOW_ICONS.length];
+                return (
+                  <motion.div key={item.title} variants={fadeUp} className="glass-card p-5 space-y-2">
+                    <Icon className="w-5 h-5 text-[var(--theme-accent)]" aria-hidden="true" />
+                    <h3 className="text-base font-semibold text-[var(--theme-ink)]">{item.title}</h3>
+                    <p className="text-sm text-[var(--theme-ink-muted)] leading-relaxed">{item.desc}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.section>
+
+          <motion.section
+            initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} variants={fadeUp}
+            className="glass-card p-6 space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-[var(--theme-border)] pb-2">
-              <h4 className="text-xs font-mono font-bold text-[var(--theme-ink)] uppercase tracking-wider flex items-center gap-2">
-                <motion.span
-                  className="inline-block"
-                  animate={{ y: [0, -2, 0] }}
-                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  🎮
-                </motion.span>
-                <span>Fuera del Código</span>
-              </h4>
-              <a
-                href={`${import.meta.env.BASE_URL}zona-interactiva`}
-                className="text-[10px] font-mono text-[var(--theme-accent)] hover:underline"
-              >
-                Ir a la Zona Interactiva →
-              </a>
-            </div>
-            <p className="text-xs text-[var(--theme-ink-muted)] leading-relaxed font-light">
-              Fuera del backend empresarial, disfruto del desarrollo de videojuegos en Java y Unity (mi proyecto <strong>RPG Journey</strong>), la emulación retro y algo de streaming ocasional en <strong>Twitch</strong>.
-            </p>
-          </motion.div>
-        </motion.div>
+            <h2 className="text-xl font-semibold text-[var(--theme-ink)]">{t('aboutPage.outsideTitle')}</h2>
+            <p className="text-sm text-[var(--theme-ink-muted)] leading-relaxed">{t('aboutPage.outside')}</p>
+            <ul className="flex flex-wrap gap-1.5" aria-label={t('aboutPage.outsideTitle')}>
+              {interests.map((i) => <li key={i} className="badge text-[11px]">{i}</li>)}
+            </ul>
+            <a
+              href={personal.twitch}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#9146FF] hover:underline"
+            >
+              <SiTwitch className="w-4 h-4" aria-hidden="true" /> {t('aboutPage.twitchCta')}
+            </a>
+          </motion.section>
+        </div>
 
-        {/* Sidebar info */}
-        <motion.div
-          initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={staggerContainer}
+        {/* ─── Sidebar ─── */}
+        <motion.aside
+          initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} variants={stagger}
           className="md:col-span-4 space-y-6"
         >
-          {/* Avatar Card */}
-          <motion.div variants={fadeUpVariant} className="editorial-card p-4 rounded-2xl border border-[var(--theme-border-strong)] space-y-4">
-            <div className="rounded-xl overflow-hidden aspect-square bg-[var(--theme-bg)] border border-[var(--theme-border)] relative">
+          <motion.div variants={fadeUp} className="editorial-card p-4 rounded-2xl border border-[var(--theme-border-strong)] space-y-4">
+            <div className="rounded-xl overflow-hidden aspect-square bg-[var(--theme-bg)] border border-[var(--theme-border)]">
               <img
                 src={personal.avatar}
                 alt={personal.name}
@@ -141,134 +130,90 @@ export const AboutPage: React.FC = () => {
                 decoding="async"
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--theme-bg)]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2 text-center text-[10px] font-mono bg-black/60 backdrop-blur-md py-1 rounded text-slate-200 border border-white/10">
-                Anthony David Pilatasig
-              </div>
             </div>
 
-            <div className="space-y-2.5 text-xs font-mono text-[var(--theme-ink)]">
-              <div className="flex items-center justify-between pb-2 border-b border-[var(--theme-border)]">
-                <span className="text-[var(--theme-ink-muted)]">Ubicación:</span>
-                <span className="flex items-center gap-1"><FiMapPin className="w-3.5 h-3.5 text-[var(--theme-accent)]" /> Quito, Ecuador</span>
-              </div>
-              <div className="flex items-center justify-between pb-2 border-b border-[var(--theme-border)]">
-                <span className="text-[var(--theme-ink-muted)]">Hora local:</span>
-                <LiveClock timeZone="America/Guayaquil" utcLabel="UTC-5" />
-              </div>
-              <div className="flex items-center justify-between pb-2 border-b border-[var(--theme-border)]">
-                <span className="text-[var(--theme-ink-muted)]">Idiomas:</span>
-                <span>Español / English</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[var(--theme-ink-muted)]">Rol:</span>
-                <span className="text-[var(--theme-accent)] font-semibold">Full Stack Lead &amp; Docente</span>
-              </div>
-            </div>
+            <dl className="text-xs text-[var(--theme-ink)] divide-y divide-[var(--theme-border)]">
+              {facts.map(([label, value]) => (
+                <div key={label} className="flex items-center justify-between gap-3 py-2">
+                  <dt className="text-[var(--theme-ink-muted)] font-mono shrink-0">{label}</dt>
+                  <dd className="text-right">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
-            {/* Social Direct Links */}
             <div className="pt-2 border-t border-[var(--theme-border)] grid grid-cols-3 gap-2 text-center text-xs font-mono">
-              <a
-                href={personal.github}
-                target="_blank"
-                rel="noreferrer"
-                className="p-2 rounded-lg bg-[var(--theme-bg)] hover:bg-[var(--theme-border)] transition-colors flex flex-col items-center gap-1 text-[var(--theme-ink)]"
-              >
-                <FiGithub className="w-4 h-4" />
-                <span className="text-[9px]">GitHub</span>
-              </a>
-              <a
-                href={personal.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="p-2 rounded-lg bg-[var(--theme-bg)] hover:bg-[var(--theme-border)] transition-colors flex flex-col items-center gap-1 text-[var(--theme-ink)]"
-              >
-                <FiLinkedin className="w-4 h-4" />
-                <span className="text-[9px]">LinkedIn</span>
-              </a>
-              <a
-                href={personal.twitch}
-                target="_blank"
-                rel="noreferrer"
-                className="p-2 rounded-lg bg-[var(--theme-bg)] hover:bg-[var(--theme-border)] transition-colors flex flex-col items-center gap-1 text-[#9146FF]"
-              >
-                <SiTwitch className="w-4 h-4" />
-                <span className="text-[9px]">Twitch</span>
-              </a>
+              {[
+                { href: personal.github, label: 'GitHub', icon: <FiGithub className="w-4 h-4" /> },
+                { href: personal.linkedin, label: 'LinkedIn', icon: <FiLinkedin className="w-4 h-4" /> },
+                { href: personal.twitch, label: 'Twitch', icon: <SiTwitch className="w-4 h-4 text-[#9146FF]" /> },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-lg bg-[var(--theme-bg)] hover:bg-[var(--theme-border)] transition-colors flex flex-col items-center gap-1 text-[var(--theme-ink)]"
+                >
+                  {s.icon}
+                  <span className="text-[10px]">{s.label}</span>
+                </a>
+              ))}
             </div>
           </motion.div>
 
-          <motion.div variants={fadeUpVariant}>
+          <motion.div variants={fadeUp}>
             <GithubActivity username="AnthonyPilatasig" />
           </motion.div>
 
-          <motion.div variants={fadeUpVariant}>
+          <motion.div variants={fadeUp}>
             <AudioVisualizer searchTerms={musicTasteSearchTerms} />
           </motion.div>
-        </motion.div>
+        </motion.aside>
       </div>
 
-      {/* Tech Stack Signature Grid */}
-      <motion.div 
-        initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={staggerContainer}
-        className="space-y-6"
+      {/* ─── Timeline ─── */}
+      <motion.section
+        initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} variants={stagger}
+        className="mb-20 max-w-3xl"
       >
-        <div className="border-b border-[var(--theme-border)] pb-3">
-          <span className="section-index text-xs">{t('skills.badge')}</span>
-          <h3 className="text-2xl font-light text-[var(--theme-ink)]"><RevealText text={t('skills.title')} stagger={25} /></h3>
+        <motion.h2 variants={fadeUp} className="text-2xl font-semibold text-[var(--theme-ink)] mb-6">
+          {t('aboutPage.timelineTitle')}
+        </motion.h2>
+        <ol className="relative border-l border-[var(--theme-border-strong)] ml-2 space-y-8">
+          {timeline.map((item) => (
+            <motion.li key={item.title} variants={fadeUp} className="pl-6 relative">
+              <span
+                className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[var(--theme-accent)]"
+                aria-hidden="true"
+              />
+              <p className="font-mono text-xs text-[var(--theme-accent)]">{item.period}</p>
+              <h3 className="text-base font-semibold text-[var(--theme-ink)] mt-1">
+                {item.title} <span className="font-normal text-[var(--theme-ink-muted)]">· {item.place}</span>
+              </h3>
+              <p className="text-sm text-[var(--theme-ink-muted)] leading-relaxed mt-1">{item.desc}</p>
+            </motion.li>
+          ))}
+        </ol>
+      </motion.section>
+
+      {/* ─── CTA ─── */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="glass-card p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+      >
+        <h2 className="text-2xl font-semibold text-[var(--theme-ink)]">{t('aboutPage.ctaTitle')}</h2>
+        <div className="flex flex-wrap gap-3 shrink-0">
+          <Link to="/proyectos" className="btn-primary">
+            {t('aboutPage.ctaProjects')} <FiArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <Link to="/contacto" className="btn-secondary">
+            {t('aboutPage.ctaContact')}
+          </Link>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <motion.div variants={fadeUpVariant} className="editorial-card p-5 rounded-xl space-y-3">
-            <div className="flex items-center gap-2 text-[var(--theme-accent)] font-mono text-xs uppercase font-semibold border-b border-[var(--theme-border)] pb-2">
-              <FiMonitor className="w-4 h-4" />
-              <span>{t('skills.frontend')}</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {skills.frontend.map((item, idx) => (
-                <span key={idx} className="badge">{item}</span>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeUpVariant} className="editorial-card p-5 rounded-xl space-y-3">
-            <div className="flex items-center gap-2 text-[var(--theme-accent)] font-mono text-xs uppercase font-semibold border-b border-[var(--theme-border)] pb-2">
-              <FiServer className="w-4 h-4" />
-              <span>{t('skills.backend')}</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {skills.backend.map((item, idx) => (
-                <span key={idx} className="badge-accent">{item}</span>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeUpVariant} className="editorial-card p-5 rounded-xl space-y-3">
-            <div className="flex items-center gap-2 text-[var(--theme-accent)] font-mono text-xs uppercase font-semibold border-b border-[var(--theme-border)] pb-2">
-              <FiCpu className="w-4 h-4" />
-              <span>{t('skills.desktop')}</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {skills.desktop.map((item, idx) => (
-                <span key={idx} className="badge">{item}</span>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeUpVariant} className="editorial-card p-5 rounded-xl space-y-3">
-            <div className="flex items-center gap-2 text-[var(--theme-accent)] font-mono text-xs uppercase font-semibold border-b border-[var(--theme-border)] pb-2">
-              <FiLayers className="w-4 h-4" />
-              <span>{t('skills.architecture')}</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {skills.architecture.concat(skills.databases).map((item, idx) => (
-                <span key={idx} className="badge-accent">{item}</span>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </motion.div>
+      </motion.section>
     </div>
   );
 };
-
