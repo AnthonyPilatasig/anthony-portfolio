@@ -496,7 +496,8 @@
     },
     "ctaTitle": "Want to see what I've built with the team?",
     "ctaProjects": "See projects",
-    "ctaContact": "Get in touch"
+    "ctaContact": "Get in touch",
+    "pixelAlt": "My pixel-art character"
   },
   "teachingPage": {
     "seoTitle": "Teaching — Anthony Pilatasig",
@@ -626,5 +627,10 @@
     "ctaTitle": "Looking for a teacher, a workshop or mentoring?",
     "ctaDesc": "I can teach programming classes, Git and GitHub or AI-assisted development workshops, or support a team through its project.",
     "ctaButton": "Get in touch"
+  },
+  "brand": {
+    "mottoText": "Learn by playing,",
+    "mottoHighlight": "build by studying.",
+    "designedBy": "Designed and built by Anthony Pilatasig · Quito, Ecuador"
   }
 }

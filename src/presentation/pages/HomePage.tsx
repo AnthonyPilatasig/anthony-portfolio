@@ -12,6 +12,7 @@ import { getPortfolioData } from '@application/useCases/portfolio/getPortfolioDa
 import { mergeLocalizedEntries } from '@application/useCases/portfolio/mergeLocalizedEntries';
 import { CountUp } from '@presentation/components/ui/CountUp';
 import { RevealText } from '@presentation/components/ui/RevealText';
+import { BrandMotto } from '@presentation/components/brand/BrandSeal';
 import { Magnetic } from '@presentation/components/ui/Magnetic';
 import { ProjectReel } from '@presentation/features/projects/ProjectReel';
 import { AnimeGridCanvas } from '@presentation/components/ui/AnimeGridCanvas';
@@ -136,6 +137,11 @@ export const HomePage: React.FC = () => {
               <p className="text-sm font-mono text-[var(--theme-accent)] font-medium">
                 {personal.title} • {personal.subtitle}
               </p>
+              <BrandMotto
+                className="text-2xl sm:text-3xl text-[var(--theme-ink)] pt-2"
+                text={t('brand.mottoText')}
+                highlight={t('brand.mottoHighlight')}
+              />
             </div>
 
             {/* One-line value proposition first, then the concrete short bio. */}
