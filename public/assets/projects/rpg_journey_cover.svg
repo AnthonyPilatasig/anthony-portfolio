@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" shape-rendering="crispEdges">
+  <!-- Illustrated cover for RPG Journey (the repository has no screenshots). Brand palette: Obsidiana Serena. -->
+  <rect width="640" height="360" fill="#0D1117"/>
+  <g fill="#161B22">
+    <rect x="0" y="0" width="640" height="360"/>
+  </g>
+  <!-- tile grid -->
+  <g stroke="#1F2630" stroke-width="1">
+    <path d="M0 40H640M0 80H640M0 120H640M0 160H640M0 200H640M0 240H640M0 280H640M0 320H640"/>
+    <path d="M40 0V360M80 0V360M120 0V360M160 0V360M200 0V360M240 0V360M280 0V360M320 0V360M360 0V360M400 0V360M440 0V360M480 0V360M520 0V360M560 0V360M600 0V360"/>
+  </g>
+  <!-- floor path -->
+  <g fill="#1E2A33">
+    <rect x="40" y="240" width="560" height="40"/>
+    <rect x="280" y="120" width="40" height="120"/>
+  </g>
+  <!-- trees -->
+  <g>
+    <rect x="80" y="160" width="40" height="40" fill="#2F5D4A"/><rect x="94" y="200" width="12" height="20" fill="#5A4632"/>
+    <rect x="520" y="160" width="40" height="40" fill="#2F5D4A"/><rect x="534" y="200" width="12" height="20" fill="#5A4632"/>
+    <rect x="440" y="80" width="40" height="40" fill="#2F5D4A"/><rect x="454" y="120" width="12" height="20" fill="#5A4632"/>
+  </g>
+  <!-- hero (pixel knight) -->
+  <g transform="translate(280 232)">
+    <rect x="12" y="-40" width="16" height="12" fill="#F1C7A0"/>
+    <rect x="8" y="-46" width="24" height="8" fill="#2B2B2B"/>
+    <rect x="8" y="-28" width="24" height="20" fill="#5BB5D5"/>
+    <rect x="4" y="-26" width="4" height="14" fill="#5BB5D5"/>
+    <rect x="32" y="-26" width="4" height="14" fill="#5BB5D5"/>
+    <rect x="12" y="-8" width="6" height="8" fill="#2B2B2B"/><rect x="22" y="-8" width="6" height="8" fill="#2B2B2B"/>
+    <rect x="38" y="-44" width="4" height="30" fill="#D4A853"/><rect x="34" y="-18" width="12" height="4" fill="#D4A853"/>
+  </g>
+  <!-- slime -->
+  <g transform="translate(400 248)">
+    <rect x="0" y="-12" width="28" height="12" fill="#C94A4A"/><rect x="4" y="-18" width="20" height="6" fill="#C94A4A"/>
+    <rect x="7" y="-10" width="4" height="4" fill="#0D1117"/><rect x="17" y="-10" width="4" height="4" fill="#0D1117"/>
+  </g>
+  <!-- dialogue box -->
+  <rect x="40" y="292" width="560" height="52" fill="#0D1117" stroke="#D4A853" stroke-width="2"/>
+  <text x="58" y="324" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#F8FAFC">¡Un enemigo apareció!  ▸ Atacar   Defender   Huir</text>
+  <!-- HUD -->
+  <rect x="40" y="24" width="210" height="58" fill="#0D1117" stroke="#5BB5D5" stroke-width="2"/>
+  <text x="54" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F8FAFC">RPG JOURNEY</text>
+  <rect x="54" y="60" width="120" height="8" fill="#1F2630"/><rect x="54" y="60" width="92" height="8" fill="#C94A4A"/>
+  <text x="182" y="68" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#94A3B8">HP 46/60</text>
+  <text x="600" y="48" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" fill="#5BB5D5">Java · Swing · POO</text>
+</svg>
