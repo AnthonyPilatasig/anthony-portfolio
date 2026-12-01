@@ -8,8 +8,8 @@ export const portfolioData: IPortfolioData = {
   personal: {
     name: "Anthony David Pilatasig Macas",
     title: "Desarrollador Full Stack & Docente",
-    subtitle: "Angular, React, Ionic y .NET — del análisis a la base de datos",
-    bio: "Desarrollador Full Stack en el equipo de software del ISTPET: paso por análisis, base de datos, backend y frontend según lo que necesite el proyecto. Ahí construí la app «Mi ISTPET», publicada en Google Play, y participo en los sistemas académicos, de titulación, bienestar y talento humano. También soy docente de la carrera de Desarrollo de Software, y sigo experimentando con tecnologías nuevas en proyectos personales.",
+    subtitle: ".NET, Angular y React Native — del análisis al despliegue",
+    bio: "Desarrollador Full Stack en el ISTPET desde 2024. Fui desarrollador principal de AvialB / SIAT y del sistema de Talento Humano, y uno de los dos desarrolladores de «Mi ISTPET», la app del instituto publicada en Google Play. Trabajo con .NET, Angular y React Native, del análisis al despliegue, y desde 2025 enseño en la carrera de Desarrollo de Software.",
     tagline: "Construyo software que la gente usa a diario, y enseño a construirlo con casos reales.",
     location: "Quito, Ecuador (UTC-5)",
     email: "antpila3848@gmail.com",
@@ -81,50 +81,39 @@ export const portfolioData: IPortfolioData = {
       role: "Desarrollador Full Stack",
       company: "Instituto Superior Tecnológico Mayor Pedro Traversari (ISTPET)",
       period: "Mayo 2024 - Presente",
-      description: "Formo parte del equipo de desarrollo de software: trabajo en análisis, base de datos, backend y frontend de las aplicaciones institucionales, incluida la app móvil oficial.",
+      description: "Formo parte del equipo de software del instituto, de seis desarrolladores, y trabajamos con Git Flow, pull requests y revisión de código. Trabajo en análisis, base de datos, backend, frontend y despliegue de las aplicaciones institucionales, incluida la app móvil oficial.",
       achievements: [
-        "Desarrollé y publiqué en Google Play Store la app móvil «Mi ISTPET» (React Native Expo | .NET 8), que digitalizó el carnet estudiantil con código QR y consultas en vivo.",
-        "Modernicé el ERP Académico Institucional (Gacad) con C#, Angular y Clean Architecture/CQRS sobre bases de datos heredadas, para matrículas y distributivos docentes.",
-        "Implementé el Sistema Integrado de Recursos Humanos en Angular y .NET 8 con MySQL, para contratos y expedientes digitales.",
-        "Desarrollé la Bolsa de Empleo institucional, AMMI Online y la automatización del reglamento de becas (Bienestar Institucional).",
-        "Configuré pipelines CI/CD en Azure DevOps con Git Flow y documenté las APIs RESTful con Swagger."
+        "Mi ISTPET (Google Play): fui uno de los dos desarrolladores de la app y aporté más de la mitad del código. Me encargué del portal docente, el inicio de sesión unificado, el carnet con QR dinámico, los horarios y el despliegue en IIS.",
+        "AvialB / SIAT: fui el desarrollador principal en un equipo de dos. Reestructuré la API .NET 8 hacia Clean Architecture y CQRS, modernicé la app offline-first y definí las ramas, los ADR y la guía LOPDP.",
+        "Scorecraft: dentro de un equipo de cinco, hice la mayor parte del backend (modelo de datos, fichas médica, psicológica y económica, e inscripciones).",
+        "Talento Humano: fui el desarrollador principal. Reorganicé el backend en capas y desarrollé contratos, asignación de horas docentes y desvinculación.",
+        "En equipo contribuí a Actualización de datos (cuentas bancarias cifradas y carga de nómina), AMMI Online, GAcad, SIPLECE 2.0, Bienestar, Bolsa de Empleo y Titulación.",
+        "Preparé para el equipo las plantillas institucionales de GitLab CI/CD (runner en k3s, Harbor, despliegue a IIS y publicación en tiendas con Fastlane). Antes configuré pipelines en Azure DevOps con Git Flow."
       ],
-      technologies: [".NET 8", "C#", "Angular", "React Native", "Expo", "Clean Architecture", "CQRS", "MySQL", "Azure DevOps"]
+      technologies: [".NET 8", "C#", "Angular", "React Native", "Ionic", "Clean Architecture", "CQRS", "MySQL", "PostgreSQL", "GitLab CI"]
     },
     {
       id: 2,
-      role: "Docente — Carrera de Desarrollo de Software",
+      role: "Docente a tiempo parcial — Desarrollo de Software",
       company: "Instituto Superior Tecnológico Mayor Pedro Traversari",
-      period: "2025 - Presente",
-      description: "Docente colaborador en la carrera de Desarrollo de Software. Las materias varían por período: desde fundamentos y lógica hasta sistemas completos con frontend, backend y base de datos.",
+      period: "Octubre 2025 - Presente",
+      description: "Docente a tiempo parcial en la carrera de Desarrollo de Software. Cada período dicto una materia distinta: Fundamentos de programación, Programación Orientada a Objetos y, este semestre, Sistemas Web.",
       achievements: [
-        "Explico cada tema con ejemplos del mundo real y casos del trabajo diario (equipos, código heredado).",
+        "Explico cada tema con ejemplos del mundo real y con casos del trabajo diario, como el trabajo en equipo y el código heredado.",
         "Evalúo con proyectos pequeños y creativos que los estudiantes desarrollan en equipo en GitHub, con la IA como apoyo.",
-        "Acompaño proyectos de fin de ciclo; los materiales de clase se comparten en el EVA institucional."
+        "Acompaño los proyectos de fin de ciclo. Los materiales de clase se comparten en el EVA institucional."
       ],
-      technologies: ["POO", "Java", "C#", "Algoritmos", "Git / GitHub", "Clean Code"]
-    },
-    {
-      id: 3,
-      role: "Desarrollador Full Stack (Proyectos Sectoriales)",
-      company: "Club Deportivo Miguel Iturralde (CDMI) & SIAT / AvialB",
-      period: "2023 - 2024",
-      description: "Desarrollo de soluciones web y móviles para gestión deportiva y peritaje vial de campo.",
-      achievements: [
-        "Scorecraft (CDMI): Diseñé y desarrollé la plataforma en C# y Angular para centralizar métricas deportivas, inscripciones y fichas médicas.",
-        "AvialB / SIAT: Diseñé un ecosistema offline-first (Ionic, Angular, C#) con sincronización asíncrona local-servidor para el levantamiento de accidentes en campo sin conexión."
-      ],
-      technologies: ["C#", ".NET Core", "Angular", "Ionic", "Offline-First", "SQL Server"]
+      technologies: ["Lógica", "POO", "Java", "Sistemas Web", "Git / GitHub", "Clean Code"]
     },
     {
       id: 4,
       role: "Pasante Desarrollador Móvil",
       company: "Universidad de Especialidades Turísticas (UDET)",
       period: "Marzo 2022 - Marzo 2023",
-      description: "Desarrollo de aplicación móvil multiplataforma en Xamarin e integración de servicios RESTful institucionales.",
+      description: "Desarrollé una aplicación móvil multiplataforma en Xamarin conectada a los servicios REST de la universidad.",
       achievements: [
-        "Construcción de módulos móviles multiplataforma en Xamarin.",
-        "Integración de endpoints RESTful para consulta de trámites universitarios."
+        "Desarrollé módulos de la app multiplataforma en Xamarin (C#).",
+        "Integré los servicios REST de la universidad para consultar trámites desde el teléfono."
       ],
       technologies: ["Xamarin", "C#", ".NET", "RESTful APIs"]
     }
@@ -144,18 +133,18 @@ export const portfolioData: IPortfolioData = {
     }
   ],
   skills: {
-    frontend: ["Angular 17+", "React", "React Native (Expo)", "Ionic", "TypeScript", "JavaScript", "Tailwind CSS"],
-    backend: [".NET 8 / C#", "CQRS & Clean Architecture", "RESTful APIs", "Java (Spring/Core)", "Python", "Microservicios"],
-    desktop: ["C# .NET Desktop", "Java Swing (POO)", "SQLite Local Storage", "LINQ"],
-    databases: ["MySQL", "SQL Server", "SQLite", "PostgreSQL"],
-    architecture: ["Azure DevOps", "CI/CD Pipelines", "Docker", "Git & Git Flow", "Scrum", "OpenAPI (Swagger)"]
+    frontend: ["Angular (Signals)", "React", "React Native (Expo)", "Ionic / Capacitor", "Vue 3", "TypeScript", "Tailwind CSS"],
+    backend: [".NET 8/10 / C#", "ASP.NET Core", "EF Core", "CQRS (MediatR)", "APIs REST / OpenAPI", "SignalR", "Java", "Python"],
+    desktop: ["Avalonia UI (.NET)", "Java Swing (POO)", "LINQ"],
+    databases: ["MySQL", "PostgreSQL / PostGIS", "SQL Server", "SQLite"],
+    architecture: ["Clean Architecture", "Hexagonal", "GitLab CI", "Azure DevOps", "Docker", "Git Flow", "xUnit / Playwright"]
   },
   projects: [
     {
       id: 1,
       title: "Mi ISTPET — App Móvil Estudiantil (Google Play)",
       client: "Instituto Superior Tecnológico Traversari",
-      role: "Desarrollé la app móvil y su API en .NET, y la publiqué en Google Play.",
+      role: "Uno de los dos desarrolladores: portal docente, inicio de sesión, carnet con QR y despliegue.",
       category: "mobile",
       description: "Aplicación móvil oficial publicada en Google Play Store. Digitalizó el carnet estudiantil con código QR dinámico e incluye horarios, notas y notificaciones push en tiempo real.",
       longDescription: "Plataforma académica móvil oficial construida en React Native Expo (New Architecture - Fabric) y backend en .NET 8 con Clean Architecture y CQRS. Da a la comunidad estudiantil y docente acceso a su carnet digital seguro mediante firmas criptográficas HMAC-SHA256 offline, calificaciones y cronogramas.",
@@ -177,7 +166,7 @@ export const portfolioData: IPortfolioData = {
       technologies: ["React Native", "Expo SDK 54", "TypeScript", ".NET 8", "C#", "CQRS", "MediatR", "HMAC-SHA256", "Google Play"],
       architectureBadges: ["Mobile App", "Google Play Store", "QR Criptográfico", "Clean Architecture", "CQRS"],
       liveUrl: "https://play.google.com/store/apps/details?id=com.istpet.miistpet",
-      githubUrl: "https://github.com/ItspetDev",
+      githubUrl: "https://github.com/IstpetDev",
       isFeatured: true,
       screenshots: [
         { url: asset("assets/projects/evidencias/mi_home.webp"), title: "Inicio del estudiante", caption: "Captura con datos ficticios: saludo, período vigente y avance en la carrera" },
@@ -204,10 +193,262 @@ export const portfolioData: IPortfolioData = {
       }
     },
     {
+      id: 8,
+      title: "AvialB / SIAT — Peritaje Vial Offline-First",
+      client: "ISTPET — Unidad de Accidentología Vial",
+      role: "Proyecto del ISTPET: desarrollador principal en un equipo de dos (API, app y portal).",
+      category: "mobile",
+      description: "Ecosistema móvil y web offline-first para levantamiento de accidentes de tránsito en campo con sincronización asíncrona.",
+      longDescription: "Aplicación híbrida desarrollada en Ionic, Angular y C# diseñada para peritos e investigadores viales que deben levantar información técnica en zonas rurales o carreteras sin cobertura móvil.",
+      problem: "Pérdida de conectividad celular en sitios de siniestros viales y lentitud en la transcripción de partes periciales tomados en papel.",
+      decision: "Diseñé una arquitectura Offline-First con base de datos local en el dispositivo y sincronización en segundo plano mediante colas de trabajo cuando se detecta conexión.",
+      tradeoff: "Desarrollo de lógica personalizada de resolución de conflictos y encolamiento asíncrono para garantizar la integridad de las evidencias periciales.",
+      impact: "Los informes periciales se levantan en el lugar del siniestro, con georreferenciación, aunque no haya señal.",
+      architectureOverview: "Cliente híbrido Ionic/Angular con SQLite local y backend de sincronización asíncrona en C# .NET.",
+      securityAndCompliance: "Inmutabilidad de marcas de tiempo y coordenadas GPS para asegurar la cadena de custodia legal de las pruebas periciales.",
+      keyFeatures: [
+        "Modo de trabajo totalmente desconectado, con persistencia local",
+        "Captura de fotografías de daños vehiculares con geolocalización y marcas temporales",
+        "Calculadora de velocidades de impacto y trayectorias basada en huellas de frenado",
+        "Sincronización automática por lotes al restablecerse la conectividad"
+      ],
+      ndaDisclaimer: "Metodologías de inspección y arquitectura documentadas sin exponer casos judiciales ni datos personales de involucrados.",
+      metrics: ["Offline-First", "Ionic + Angular", "Sync Asíncrona", "Cadena de Custodia"],
+      image: asset("assets/projects/siat_preview.svg"),
+      technologies: ["Ionic", "Angular", "TypeScript", "C#", ".NET Core", "SQL Server", "SQLite"],
+      architectureBadges: ["Offline-First", "Field Operations", "Async Sync", "Forensics"],
+      liveUrl: "#",
+      githubUrl: "https://github.com/IstpetDev",
+      isFeatured: true,
+      screenshots: [
+        { url: asset("assets/projects/siat_preview.svg"), title: "App Móvil de Peritaje Vial", caption: "Levantamiento de siniestros, fotografías georreferenciadas y colas offline" }
+      ]
+    },
+    {
+      id: 5,
+      title: "GRECUH — Sistema de Recursos Humanos & Credencialización",
+      client: "Instituto Superior Tecnológico Traversari",
+      role: "Desarrollador principal: contratos, asignación de horas docentes y desvinculación.",
+      category: "web",
+      description: "Plataforma web para contratos laborales, expediente digital, credenciales docentes en alta resolución con SkiaSharp e integración con SharePoint.",
+      longDescription: "Sistema integral de talento humano construido en Angular 20 (PrimeNG + TailwindCSS) y backend .NET 8 con Entity Framework Core Code First. Gestiona contratos docentes semestrales, archivo digital en la nube institucional de SharePoint y renderizado de carnets de PVC con SkiaSharp.",
+      problem: "Gestión dispersa de contratos físicos de profesores, demora en la generación manual de carnets institucionales y falta de repositorio digital seguro para expedientes docentes.",
+      decision: "Implementé una solución que automatiza la redacción de contratos, conecta con Microsoft SharePoint para archivo documental y utiliza la librería SkiaSharp en .NET 8 para generar carnets a 300 DPI con código de barras.",
+      tradeoff: "Uso de renderizado gráfico nativo en servidor (SkiaSharp) que requiere calibración de píxeles exacta pero produce carnets listos para impresión en PVC sin software de diseño adicional.",
+      impact: "Reúne contratos, expedientes y alertas de documentos por vencer en un solo sistema, y automatiza la emisión de credenciales.",
+      architectureOverview: "Frontend Angular 20 con PrimeNG, Backend RESTful en .NET 8 (Code First), motor de imágenes SkiaSharp y conector para SharePoint.",
+      securityAndCompliance: "Control estricto de accesos RBAC, protección de datos personales considerando la LOPDP y almacenamiento seguro con pistas de auditoría para cada expediente.",
+      keyFeatures: [
+        "Generador de credenciales de PVC a 300 DPI con SkiaSharp y códigos de barras",
+        "Generación parametrizada de contratos laborales semestrales",
+        "Integración con SharePoint para almacenamiento seguro y versionado de expedientes",
+        "Módulo de evaluación docente por rúbricas 360°"
+      ],
+      ndaDisclaimer: "Los expedientes y remuneraciones docentes se mantienen confidenciales. Solo se describe la arquitectura de software y capacidades técnicas.",
+      metrics: ["Angular 20 + PrimeNG", "SkiaSharp 300 DPI", "SharePoint Cloud", "Contratos Auto"],
+      image: asset("assets/projects/evidencias/rrhh_dashboard.webp"),
+      technologies: ["Angular 20", "PrimeNG", "Tailwind CSS", ".NET 8", "C#", "EF Core", "SkiaSharp", "SharePoint API", "PDFMake"],
+      architectureBadges: ["Talento Humano", "SkiaSharp 2D", "SharePoint Cloud", "PrimeNG UI"],
+      liveUrl: "#",
+      githubUrl: "https://github.com/IstpetDev",
+      isFeatured: true,
+      screenshots: [
+        { url: asset("assets/projects/evidencias/rrhh_dashboard.webp"), title: "Panel de talento humano", caption: "Captura con datos ficticios: departamentos por sede y fichas completas" },
+        { url: asset("assets/projects/evidencias/rrhh_docentes.webp"), title: "Gestión de personal", caption: "Captura con datos ficticios: filtros por institución, dedicación y cargo" }
+      ],
+      architectureFlow: {
+        title: "Pipeline de Generación de Credenciales & Archivo en SharePoint",
+        description: "El backend compone la imagen del carnet en alta resolución mediante SkiaSharp y sincroniza los contratos firmados con Microsoft SharePoint.",
+        pattern: "REST API + SkiaSharp 2D Rendering Engine + SharePoint Connector",
+        nodes: [
+          { id: "fe", label: "🅰️ Angular 20 + PrimeNG", sub: "Expedientes & UI Rica", tag: "Frontend" },
+          { id: "api", label: "⚙️ RRHH API .NET 8", sub: "EF Core Code First", tag: "Backend" },
+          { id: "skia", label: "🎨 SkiaSharp Engine", sub: "Renderizado PVC a 300 DPI", tag: "Gráficos" },
+          { id: "sp", label: "☁️ Microsoft SharePoint", sub: "Almacenamiento Cloud", tag: "Almacenamiento" },
+          { id: "db", label: "🗄️ Base de Datos Relacional", sub: "Modelado Code First", tag: "Persistencia" }
+        ],
+        connections: [
+          { from: "fe", to: "api", label: "Solicitar Carnet" },
+          { from: "api", to: "skia", label: "Componer Canvas 2D" },
+          { from: "api", to: "sp", label: "Archivar Contrato" },
+          { from: "api", to: "db", label: "Registrar Emisión" }
+        ]
+      }
+    },
+    {
+      id: 6,
+      title: "Scorecraft — Plataforma Deportiva & Médica CDMI",
+      client: "ISTPET — Formativas del Club Deportivo Miguel Iturralde",
+      role: "Proyecto del ISTPET en equipo de cinco: hice la mayor parte del backend en C#.",
+      category: "web",
+      description: "Plataforma web para monitoreo físico, historial de lesiones, pliegues antropométricos y estadísticas de futbolistas.",
+      longDescription: "Sistema integral desarrollado en Angular y .NET Core para centralizar los registros del cuerpo técnico, preparadores físicos y departamento médico del club deportivo.",
+      problem: "Dispersión de registros médicos en planillas físicas, falta de correlación entre fatiga física y rendimiento en partidos oficiales.",
+      decision: "Construí un panel web reactivo en Angular con backend en C# y base de datos relacional con cálculo automatizado de índices antropométricos y gráficos con Chart.js.",
+      tradeoff: "Digitalización estricta de fichas médicas previa a cada jornada competitiva.",
+      impact: "Centralizó el plantel de jugadores con fichas médicas y seguimiento de lesiones en un solo lugar.",
+      architectureOverview: "SPA en Angular consumiendo APIs seguras en .NET con base de datos relacional y gráficos interactivos.",
+      securityAndCompliance: "Aislamiento de fichas médicas confidenciales con acceso restringido exclusivamente al personal de salud.",
+      keyFeatures: [
+        "Ficha médica digital con control de lesiones y tratamientos",
+        "Registro de métricas antropométricas (VO2 Max, porcentaje de grasa)",
+        "Gestión de convocatorias, categorías deportivas y actas de partido",
+        "Radares de rendimiento físico por posición táctica"
+      ],
+      ndaDisclaimer: "Estructura de arquitectura descrita sin revelar identidades médicas ni contratos de atletas.",
+      metrics: ["Gestión Deportiva", "Fichas Médicas", "C# + Angular", "Analítica Deportiva"],
+      image: asset("assets/projects/scorecraft_preview.svg"),
+      technologies: ["Angular", "TypeScript", "C#", ".NET Core", "SQL Server", "Chart.js"],
+      architectureBadges: ["Sports Analytics", "Health Records", "Full Stack", "Medical Data"],
+      liveUrl: "#",
+      githubUrl: "https://github.com/AnthonyPilatasig",
+      isFeatured: true,
+      screenshots: [
+        { url: asset("assets/projects/scorecraft_preview.svg"), title: "Dashboard de Monitoreo Físico", caption: "Seguimiento antropométrico, historial de lesiones y estadísticas de futbolistas" }
+      ]
+    },
+    {
+      id: 4,
+      title: "GAcad — ERP de Gestión Académica & Horarios ISTPET",
+      client: "Instituto Superior Tecnológico Traversari",
+      role: "En equipo de tres: asignación de horarios con arrastrar y soltar y exportación a Excel/PDF.",
+      category: "web",
+      description: "Sistema web para cronogramas institucionales, distributivos docentes y detección automática de conflictos en horarios de clase.",
+      longDescription: "Modernización del sistema académico institucional desarrollada en Angular 21 y .NET 8 Web API con soporte para tareas en segundo plano mediante Hangfire y autenticación centralizada mediante llaves públicas RSA (AuthGlobal).",
+      problem: "Cruce de horarios docentes y saturación de aulas durante la planificación semestral, además de demoras en la validación de horas de dedicación de profesores.",
+      decision: "Desarrollé un motor de validación matricial en C# .NET 8 que comprueba en tiempo real colisiones entre profesores, grupos de estudiantes y aulas físicas.",
+      tradeoff: "Validación matricial en tiempo de ejecución en memoria para mantener una respuesta rápida frente a consultas recurrentes.",
+      impact: "Detecta los cruces de horario antes de guardarlos y da a la coordinación una vista clara de cobertura docente y vacantes por carrera.",
+      architectureOverview: "Arquitectura basada en Service + Interface Pattern con inyección de dependencias, base de datos MySQL 5.7 heredada y background workers con Hangfire.",
+      securityAndCompliance: "Autenticación RSA asimétrica con tokens JWT validados contra AuthGlobal; almacenamiento seguro de sesiones exclusivamente en memoria.",
+      keyFeatures: [
+        "Planificación de cronogramas académicos con seguimiento de hitos institucionales",
+        "Matriz interactiva de horarios con detección automática de conflictos en aulas y docentes",
+        "Cálculo y control de límites de dedicación docente (Tiempo Completo / Tiempo Parcial)",
+        "Integración transparente con esquemas relacionales históricos de SIGAFI"
+      ],
+      ndaDisclaimer: "Se documentan algoritmos de detección de colisiones y diseño de software sin divulgar datos de la planta docente ni credenciales.",
+      metrics: ["Angular 21", ".NET 8 Web API", "Hangfire Worker", "Detección de Cruces"],
+      image: asset("assets/projects/evidencias/gacad_admin.webp"),
+      technologies: ["Angular 21", "TypeScript", ".NET 8", "C#", "MySQL 5.7", "Hangfire", "Serilog", "RSA JWT"],
+      architectureBadges: ["ERP Académico", "Conflict Detection", "Hangfire Jobs", "RSA Security"],
+      liveUrl: "#",
+      githubUrl: "https://github.com/IstpetDev",
+      isFeatured: true,
+      screenshots: [
+        { url: asset("assets/projects/evidencias/gacad_admin.webp"), title: "Panel de control académico", caption: "Captura con datos ficticios: docentes, asignaciones, horarios y cobertura por carrera" },
+        { url: asset("assets/projects/evidencias/gacad_admin_full.webp"), title: "Panel completo con alertas de planificación", caption: "Captura con datos ficticios: carga horaria y cursos con vacantes" }
+      ],
+      architectureFlow: {
+        title: "Motor de Detección de Conflictos & Hangfire Workers",
+        description: "Cada asignación de bloque horario se valida contra docente, aula y grupo antes de persistirse en la base de datos.",
+        pattern: "Service Interface Pattern + Background Sync Worker",
+        nodes: [
+          { id: "fe", label: "🅰️ Angular 21 Frontend", sub: "Signals & Drag-Drop Grid", tag: "Frontend" },
+          { id: "api", label: "⚙️ HorariosController", sub: ".NET 8 Web API", tag: "Backend" },
+          { id: "conflict", label: "🛡️ ConflictValidationEngine", sub: "Docente · Aula · Grupo", tag: "Algoritmo" },
+          { id: "hangfire", label: "⏱️ Hangfire Jobs", sub: "Procesamiento Asíncrono", tag: "Worker" },
+          { id: "db", label: "🗄️ MySQL sigafi_es", sub: "GAcadDbContext", tag: "Persistencia" }
+        ],
+        connections: [
+          { from: "fe", to: "api", label: "POST /horarios/asignar" },
+          { from: "api", to: "conflict", label: "Validar Cruces" },
+          { from: "conflict", to: "db", label: "Commit Transacción" },
+          { from: "api", to: "hangfire", label: "Encolar Notificación" }
+        ]
+      }
+    },
+    {
+      id: 3,
+      title: "Bienestar Institucional — Sistema de Becas & Convenios",
+      client: "Instituto Superior Tecnológico Traversari",
+      role: "Desarrollador Full Stack del equipo: backend en .NET, frontend en Angular y generación de documentos.",
+      category: "web",
+      description: "Plataforma para digitalizar becas, convenios de pago y seguimiento académico con Angular 21, .NET 8 y generación de documentos Word/PDF.",
+      longDescription: "Sistema web institucional desarrollado en Angular 21 (Signals, standalone components) y ASP.NET Core 8 Web API sobre MySQL 5.7 (SIGAFI). Automatiza la evaluación baremada de solicitudes de beca, convenios de pago por cuotas y generación dinámica de resoluciones oficiales con MiniWord y QuestPDF.",
+      problem: "Evaluación manual de postulaciones a becas con expedientes físicos, retrasos en la redacción de resoluciones oficiales y falta de seguimiento a convenios de pago.",
+      decision: "Diseñé un motor algorítmico de baremación socioeconómica (ponderación 60% vulnerabilidad / 40% mérito académico) con generación automatizada de documentos `.docx` y `.pdf` a partir de plantillas institucionales.",
+      tradeoff: "Generar documentos en el servidor con MiniWord y QuestPDF en lugar de hacerlo en el cliente para garantizar la inmutabilidad de sellos y formatos legales.",
+      impact: "El trámite de becas pasa de expedientes físicos a un flujo digital, y las resoluciones oficiales se generan desde plantillas en lugar de redactarse a mano.",
+      architectureOverview: "Arquitectura por servicios e interfaces en .NET 8, middleware de auditoría de transacciones, integración directa con `sigafi_esContext` y frontend reactivo con Angular Signals.",
+      securityAndCompliance: "Control de acceso basado en roles (Bienestar, Secretaría, Rectorado), auditoría de cambios en resoluciones y tratamiento de datos socioeconómicos considerando la LOPDP.",
+      keyFeatures: [
+        "Motor de puntuación algorítmica para asignación transparente de becas",
+        "Generador de resoluciones oficiales en `.docx` con MiniWord desde plantillas",
+        "Emisión de convenios de pago en PDF de alta fidelidad compilados por código con QuestPDF",
+        "Módulo de seguimiento y alertas tempranas para estudiantes con riesgo académico"
+      ],
+      ndaDisclaimer: "Datos socioeconómicos de alumnos protegidos. La documentación detalla exclusivamente los componentes técnicos y la arquitectura de software.",
+      metrics: ["Angular 21 Signals", ".NET 8 Web API", "MiniWord + QuestPDF", "Baremación Auto"],
+      image: asset("assets/projects/evidencias/bien_catalogo.webp"),
+      technologies: ["Angular 21", "Signals", "TypeScript", ".NET 8", "C#", "Entity Framework Core", "Pomelo MySQL", "MiniWord", "QuestPDF", "MailKit"],
+      architectureBadges: ["Document Automation", "Algorithmic Scoring", "Angular Signals", ".NET 8 Web API"],
+      liveUrl: "#",
+      githubUrl: "https://github.com/IstpetDev",
+      isFeatured: true,
+      screenshots: [
+        { url: asset("assets/projects/evidencias/bien_catalogo.webp"), title: "Catálogos de becas", caption: "Captura con datos ficticios: motivos, porcentajes y requisitos asociados" },
+        { url: asset("assets/projects/evidencias/bien_convocatorias.webp"), title: "Cronograma de la convocatoria", caption: "Captura con datos ficticios: etapas del proceso con sus fechas" },
+        { url: asset("assets/projects/evidencias/bien_solicitudes.webp"), title: "Solicitudes de becas", caption: "Captura con datos ficticios: bandeja filtrable por estado" },
+        { url: asset("assets/projects/evidencias/bien_jurado.webp"), title: "Revisión del tribunal", caption: "Captura con datos ficticios: votos emitidos y avance de cada expediente" }
+      ],
+      architectureFlow: {
+        title: "Pipeline de Baremación & Generación de Documentos Oficiales",
+        description: "El estudiante postula en Angular 21; el backend calcula el score algorítmico y compila resoluciones oficiales Word y PDF sin depender de software ofimático en el servidor.",
+        pattern: "Service + Interface Pattern con Document Generation Pipeline",
+        nodes: [
+          { id: "fe", label: "🅰️ Angular 21 SPA", sub: "Standalone + Signals", tag: "Frontend" },
+          { id: "api", label: "⚙️ BecasController", sub: "ASP.NET Core 8 Web API", tag: "Backend" },
+          { id: "scoring", label: "🧮 BaremacionService", sub: "Ponderación Socioeconómica", tag: "Lógica Negocio" },
+          { id: "docs", label: "📄 MiniWord & QuestPDF", sub: "Generador de Docx / PDF", tag: "Documentos" },
+          { id: "db", label: "🗄️ MySQL sigafi_es", sub: "Pomelo EF Core 8", tag: "Base de Datos" }
+        ],
+        connections: [
+          { from: "fe", to: "api", label: "POST /postulacion" },
+          { from: "api", to: "scoring", label: "Calcular Puntaje" },
+          { from: "scoring", to: "docs", label: "Renderizar Resolución" },
+          { from: "api", to: "db", label: "Guardar Resolución" }
+        ]
+      }
+    },
+    {
+      id: 11,
+      title: "Bolsa de Empleo ISTPET — Portal de Ofertas Laborales",
+      client: "Instituto Superior Tecnológico Traversari",
+      role: "Desarrollador Full Stack del equipo: portal de estudiantes, CV y ofertas.",
+      category: "web",
+      description: "Portal que conecta a estudiantes y egresados con empresas: ofertas por carrera, currículum en línea y postulaciones.",
+      longDescription: "Aplicación web en Angular con backend en .NET 8 (Clean Architecture, CQRS con MediatR) sobre MySQL. Los estudiantes mantienen su hoja de vida y se postulan; las empresas publican ofertas filtradas por carrera.",
+      problem: "Las ofertas laborales llegaban por correo o redes sociales, sin filtro por carrera ni seguimiento de quién se postulaba.",
+      decision: "Separé el portal por rol (estudiante/egresado, empresa, administrador) con autenticación JWT, y modelé ofertas con requisitos, habilidades y carreras asociadas.",
+      tradeoff: "Un catálogo de habilidades y carreras centralizado exige mantenimiento, pero permite filtrar y emparejar ofertas con perfiles de forma consistente.",
+      impact: "Las ofertas quedan en un solo lugar, filtrables por carrera y ciudad, y cada estudiante puede seguir el estado de sus postulaciones.",
+      architectureOverview: ".NET 8 Web API con Clean Architecture, CQRS (MediatR), FluentValidation y EF Core (Pomelo MySQL); frontend Angular con rutas protegidas por rol.",
+      securityAndCompliance: "Autenticación JWT separada para usuarios y empresas, contraseñas con BCrypt y datos personales tratados considerando la LOPDP.",
+      keyFeatures: [
+        "Buscador de ofertas con filtros por carrera, ciudad y texto",
+        "Currículum en línea: formación, experiencia, referencias y habilidades",
+        "Registro de empresas y publicación de ofertas con requisitos",
+        "Seguimiento de postulaciones por parte del estudiante"
+      ],
+      ndaDisclaimer: "Las capturas usan datos ficticios. No se muestran datos reales de estudiantes ni de empresas.",
+      metrics: ["Angular", ".NET 8 + CQRS", "JWT por rol", "MySQL"],
+      image: asset("assets/projects/evidencias/bolsa_ofertas.webp"),
+      technologies: ["Angular", "TypeScript", ".NET 8", "C#", "MediatR", "FluentValidation", "EF Core", "MySQL", "JWT"],
+      architectureBadges: ["Portal Web", "Clean Architecture", "CQRS", "Roles"],
+      liveUrl: "#",
+      isFeatured: true,
+      screenshots: [
+        { url: asset("assets/projects/evidencias/bolsa_home.webp"), title: "Inicio del portal", caption: "Ofertas laborales agrupadas por carrera" },
+        { url: asset("assets/projects/evidencias/bolsa_ofertas.webp"), title: "Buscador de empleo", caption: "Captura con datos ficticios: ofertas con ciudad, vacantes y salario" },
+        { url: asset("assets/projects/evidencias/bolsa_perfil.webp"), title: "Currículum del estudiante", caption: "Captura con datos ficticios: datos personales y secciones del CV" }
+      ]
+    },
+    {
       id: 2,
       title: "Sistema de Titulación ISTPET — Gestión de Defensas & Actas",
       client: "Instituto Superior Tecnológico Traversari",
-      role: "Desarrollador Full Stack del equipo: backend en .NET y frontend en Angular.",
+      role: "Contribuí con pull requests al backend .NET y al frontend Angular.",
       category: "web",
       description: "Plataforma para postulaciones de grado, asignación de tribunales docentes, calendario de defensas y actas con Angular 22 y .NET 8.",
       longDescription: "Sistema desarrollado con Clean Architecture en .NET 8 y frontend desacoplado en Angular 22 (Zoneless con Signals y arquitectura Hexagonal por Ports & Adapters). Controla todo el ciclo de graduación, desde la validación de prerrequisitos académicos hasta la calificación y emisión del acta de grado.",
@@ -256,254 +497,35 @@ export const portfolioData: IPortfolioData = {
       }
     },
     {
-      id: 3,
-      title: "Bienestar Institucional — Sistema de Becas & Convenios",
-      client: "Instituto Superior Tecnológico Traversari",
-      role: "Desarrollador Full Stack del equipo: backend en .NET, frontend en Angular y generación de documentos.",
-      category: "web",
-      description: "Plataforma para digitalizar becas, convenios de pago y seguimiento académico con Angular 21, .NET 8 y generación de documentos Word/PDF.",
-      longDescription: "Sistema web institucional desarrollado en Angular 21 (Signals, standalone components) y ASP.NET Core 8 Web API sobre MySQL 5.7 (SIGAFI). Automatiza la evaluación baremada de solicitudes de beca, convenios de pago por cuotas y generación dinámica de resoluciones oficiales con MiniWord y QuestPDF.",
-      problem: "Evaluación manual de postulaciones a becas con expedientes físicos, retrasos en la redacción de resoluciones oficiales y falta de seguimiento a convenios de pago.",
-      decision: "Diseñé un motor algorítmico de baremación socioeconómica (ponderación 60% vulnerabilidad / 40% mérito académico) con generación automatizada de documentos `.docx` y `.pdf` a partir de plantillas institucionales.",
-      tradeoff: "Generar documentos en el servidor con MiniWord y QuestPDF en lugar de hacerlo en el cliente para garantizar la inmutabilidad de sellos y formatos legales.",
-      impact: "El trámite de becas pasa de expedientes físicos a un flujo digital, y las resoluciones oficiales se generan desde plantillas en lugar de redactarse a mano.",
-      architectureOverview: "Arquitectura por servicios e interfaces en .NET 8, middleware de auditoría de transacciones, integración directa con `sigafi_esContext` y frontend reactivo con Angular Signals.",
-      securityAndCompliance: "Control de acceso basado en roles (Bienestar, Secretaría, Rectorado), auditoría de cambios en resoluciones y tratamiento de datos socioeconómicos considerando la LOPDP.",
-      keyFeatures: [
-        "Motor de puntuación algorítmica para asignación transparente de becas",
-        "Generador de resoluciones oficiales en `.docx` con MiniWord desde plantillas",
-        "Emisión de convenios de pago en PDF de alta fidelidad compilados por código con QuestPDF",
-        "Módulo de seguimiento y alertas tempranas para estudiantes con riesgo académico"
-      ],
-      ndaDisclaimer: "Datos socioeconómicos de alumnos protegidos. La documentación detalla exclusivamente los componentes técnicos y la arquitectura de software.",
-      metrics: ["Angular 21 Signals", ".NET 8 Web API", "MiniWord + QuestPDF", "Baremación Auto"],
-      image: asset("assets/projects/evidencias/bien_catalogo.webp"),
-      technologies: ["Angular 21", "Signals", "TypeScript", ".NET 8", "C#", "Entity Framework Core", "Pomelo MySQL", "MiniWord", "QuestPDF", "MailKit"],
-      architectureBadges: ["Document Automation", "Algorithmic Scoring", "Angular Signals", ".NET 8 Web API"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/ItspetDev",
-      isFeatured: true,
-      screenshots: [
-        { url: asset("assets/projects/evidencias/bien_catalogo.webp"), title: "Catálogos de becas", caption: "Captura con datos ficticios: motivos, porcentajes y requisitos asociados" },
-        { url: asset("assets/projects/evidencias/bien_convocatorias.webp"), title: "Cronograma de la convocatoria", caption: "Captura con datos ficticios: etapas del proceso con sus fechas" },
-        { url: asset("assets/projects/evidencias/bien_solicitudes.webp"), title: "Solicitudes de becas", caption: "Captura con datos ficticios: bandeja filtrable por estado" },
-        { url: asset("assets/projects/evidencias/bien_jurado.webp"), title: "Revisión del tribunal", caption: "Captura con datos ficticios: votos emitidos y avance de cada expediente" }
-      ],
-      architectureFlow: {
-        title: "Pipeline de Baremación & Generación de Documentos Oficiales",
-        description: "El estudiante postula en Angular 21; el backend calcula el score algorítmico y compila resoluciones oficiales Word y PDF sin depender de software ofimático en el servidor.",
-        pattern: "Service + Interface Pattern con Document Generation Pipeline",
-        nodes: [
-          { id: "fe", label: "🅰️ Angular 21 SPA", sub: "Standalone + Signals", tag: "Frontend" },
-          { id: "api", label: "⚙️ BecasController", sub: "ASP.NET Core 8 Web API", tag: "Backend" },
-          { id: "scoring", label: "🧮 BaremacionService", sub: "Ponderación Socioeconómica", tag: "Lógica Negocio" },
-          { id: "docs", label: "📄 MiniWord & QuestPDF", sub: "Generador de Docx / PDF", tag: "Documentos" },
-          { id: "db", label: "🗄️ MySQL sigafi_es", sub: "Pomelo EF Core 8", tag: "Base de Datos" }
-        ],
-        connections: [
-          { from: "fe", to: "api", label: "POST /postulacion" },
-          { from: "api", to: "scoring", label: "Calcular Puntaje" },
-          { from: "scoring", to: "docs", label: "Renderizar Resolución" },
-          { from: "api", to: "db", label: "Guardar Resolución" }
-        ]
-      }
-    },
-    {
-      id: 4,
-      title: "GAcad — ERP de Gestión Académica & Horarios ISTPET",
-      client: "Instituto Superior Tecnológico Traversari",
-      role: "Desarrollador Full Stack del equipo: validación de horarios y panel de control.",
-      category: "web",
-      description: "Sistema web para cronogramas institucionales, distributivos docentes y detección automática de conflictos en horarios de clase.",
-      longDescription: "Modernización del sistema académico institucional desarrollada en Angular 21 y .NET 8 Web API con soporte para tareas en segundo plano mediante Hangfire y autenticación centralizada mediante llaves públicas RSA (AuthGlobal).",
-      problem: "Cruce de horarios docentes y saturación de aulas durante la planificación semestral, además de demoras en la validación de horas de dedicación de profesores.",
-      decision: "Desarrollé un motor de validación matricial en C# .NET 8 que comprueba en tiempo real colisiones entre profesores, grupos de estudiantes y aulas físicas.",
-      tradeoff: "Validación matricial en tiempo de ejecución en memoria para mantener una respuesta rápida frente a consultas recurrentes.",
-      impact: "Detecta los cruces de horario antes de guardarlos y da a la coordinación una vista clara de cobertura docente y vacantes por carrera.",
-      architectureOverview: "Arquitectura basada en Service + Interface Pattern con inyección de dependencias, base de datos MySQL 5.7 heredada y background workers con Hangfire.",
-      securityAndCompliance: "Autenticación RSA asimétrica con tokens JWT validados contra AuthGlobal; almacenamiento seguro de sesiones exclusivamente en memoria.",
-      keyFeatures: [
-        "Planificación de cronogramas académicos con seguimiento de hitos institucionales",
-        "Matriz interactiva de horarios con detección automática de conflictos en aulas y docentes",
-        "Cálculo y control de límites de dedicación docente (Tiempo Completo / Tiempo Parcial)",
-        "Integración transparente con esquemas relacionales históricos de SIGAFI"
-      ],
-      ndaDisclaimer: "Se documentan algoritmos de detección de colisiones y diseño de software sin divulgar datos de la planta docente ni credenciales.",
-      metrics: ["Angular 21", ".NET 8 Web API", "Hangfire Worker", "Detección de Cruces"],
-      image: asset("assets/projects/evidencias/gacad_admin.webp"),
-      technologies: ["Angular 21", "TypeScript", ".NET 8", "C#", "MySQL 5.7", "Hangfire", "Serilog", "RSA JWT"],
-      architectureBadges: ["ERP Académico", "Conflict Detection", "Hangfire Jobs", "RSA Security"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/ItspetDev",
-      isFeatured: true,
-      screenshots: [
-        { url: asset("assets/projects/evidencias/gacad_admin.webp"), title: "Panel de control académico", caption: "Captura con datos ficticios: docentes, asignaciones, horarios y cobertura por carrera" },
-        { url: asset("assets/projects/evidencias/gacad_admin_full.webp"), title: "Panel completo con alertas de planificación", caption: "Captura con datos ficticios: carga horaria y cursos con vacantes" }
-      ],
-      architectureFlow: {
-        title: "Motor de Detección de Conflictos & Hangfire Workers",
-        description: "Cada asignación de bloque horario se valida contra docente, aula y grupo antes de persistirse en la base de datos.",
-        pattern: "Service Interface Pattern + Background Sync Worker",
-        nodes: [
-          { id: "fe", label: "🅰️ Angular 21 Frontend", sub: "Signals & Drag-Drop Grid", tag: "Frontend" },
-          { id: "api", label: "⚙️ HorariosController", sub: ".NET 8 Web API", tag: "Backend" },
-          { id: "conflict", label: "🛡️ ConflictValidationEngine", sub: "Docente · Aula · Grupo", tag: "Algoritmo" },
-          { id: "hangfire", label: "⏱️ Hangfire Jobs", sub: "Procesamiento Asíncrono", tag: "Worker" },
-          { id: "db", label: "🗄️ MySQL sigafi_es", sub: "GAcadDbContext", tag: "Persistencia" }
-        ],
-        connections: [
-          { from: "fe", to: "api", label: "POST /horarios/asignar" },
-          { from: "api", to: "conflict", label: "Validar Cruces" },
-          { from: "conflict", to: "db", label: "Commit Transacción" },
-          { from: "api", to: "hangfire", label: "Encolar Notificación" }
-        ]
-      }
-    },
-    {
-      id: 5,
-      title: "GRECUH — Sistema de Recursos Humanos & Credencialización",
-      client: "Instituto Superior Tecnológico Traversari",
-      role: "Desarrollador Full Stack del equipo: contratos, expediente digital y credenciales.",
-      category: "web",
-      description: "Plataforma web para contratos laborales, expediente digital, credenciales docentes en alta resolución con SkiaSharp e integración con SharePoint.",
-      longDescription: "Sistema integral de talento humano construido en Angular 20 (PrimeNG + TailwindCSS) y backend .NET 8 con Entity Framework Core Code First. Gestiona contratos docentes semestrales, archivo digital en la nube institucional de SharePoint y renderizado de carnets de PVC con SkiaSharp.",
-      problem: "Gestión dispersa de contratos físicos de profesores, demora en la generación manual de carnets institucionales y falta de repositorio digital seguro para expedientes docentes.",
-      decision: "Implementé una solución que automatiza la redacción de contratos, conecta con Microsoft SharePoint para archivo documental y utiliza la librería SkiaSharp en .NET 8 para generar carnets a 300 DPI con código de barras.",
-      tradeoff: "Uso de renderizado gráfico nativo en servidor (SkiaSharp) que requiere calibración de píxeles exacta pero produce carnets listos para impresión en PVC sin software de diseño adicional.",
-      impact: "Reúne contratos, expedientes y alertas de documentos por vencer en un solo sistema, y automatiza la emisión de credenciales.",
-      architectureOverview: "Frontend Angular 20 con PrimeNG, Backend RESTful en .NET 8 (Code First), motor de imágenes SkiaSharp y conector para SharePoint.",
-      securityAndCompliance: "Control estricto de accesos RBAC, protección de datos personales considerando la LOPDP y almacenamiento seguro con pistas de auditoría para cada expediente.",
-      keyFeatures: [
-        "Generador de credenciales de PVC a 300 DPI con SkiaSharp y códigos de barras",
-        "Generación parametrizada de contratos laborales semestrales",
-        "Integración con SharePoint para almacenamiento seguro y versionado de expedientes",
-        "Módulo de evaluación docente por rúbricas 360°"
-      ],
-      ndaDisclaimer: "Los expedientes y remuneraciones docentes se mantienen confidenciales. Solo se describe la arquitectura de software y capacidades técnicas.",
-      metrics: ["Angular 20 + PrimeNG", "SkiaSharp 300 DPI", "SharePoint Cloud", "Contratos Auto"],
-      image: asset("assets/projects/evidencias/rrhh_dashboard.webp"),
-      technologies: ["Angular 20", "PrimeNG", "Tailwind CSS", ".NET 8", "C#", "EF Core", "SkiaSharp", "SharePoint API", "PDFMake"],
-      architectureBadges: ["Talento Humano", "SkiaSharp 2D", "SharePoint Cloud", "PrimeNG UI"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/ItspetDev",
-      isFeatured: true,
-      screenshots: [
-        { url: asset("assets/projects/evidencias/rrhh_dashboard.webp"), title: "Panel de talento humano", caption: "Captura con datos ficticios: departamentos por sede y fichas completas" },
-        { url: asset("assets/projects/evidencias/rrhh_docentes.webp"), title: "Gestión de personal", caption: "Captura con datos ficticios: filtros por institución, dedicación y cargo" }
-      ],
-      architectureFlow: {
-        title: "Pipeline de Generación de Credenciales & Archivo en SharePoint",
-        description: "El backend compone la imagen del carnet en alta resolución mediante SkiaSharp y sincroniza los contratos firmados con Microsoft SharePoint.",
-        pattern: "REST API + SkiaSharp 2D Rendering Engine + SharePoint Connector",
-        nodes: [
-          { id: "fe", label: "🅰️ Angular 20 + PrimeNG", sub: "Expedientes & UI Rica", tag: "Frontend" },
-          { id: "api", label: "⚙️ RRHH API .NET 8", sub: "EF Core Code First", tag: "Backend" },
-          { id: "skia", label: "🎨 SkiaSharp Engine", sub: "Renderizado PVC a 300 DPI", tag: "Gráficos" },
-          { id: "sp", label: "☁️ Microsoft SharePoint", sub: "Almacenamiento Cloud", tag: "Almacenamiento" },
-          { id: "db", label: "🗄️ Base de Datos Relacional", sub: "Modelado Code First", tag: "Persistencia" }
-        ],
-        connections: [
-          { from: "fe", to: "api", label: "Solicitar Carnet" },
-          { from: "api", to: "skia", label: "Componer Canvas 2D" },
-          { from: "api", to: "sp", label: "Archivar Contrato" },
-          { from: "api", to: "db", label: "Registrar Emisión" }
-        ]
-      }
-    },
-    {
-      id: 6,
-      title: "Scorecraft — Plataforma Deportiva & Médica CDMI",
-      client: "Club Deportivo Miguel Iturralde",
-      role: "Diseñé y desarrollé la plataforma con Angular y C#.",
-      category: "web",
-      description: "Plataforma web para monitoreo físico, historial de lesiones, pliegues antropométricos y estadísticas de futbolistas.",
-      longDescription: "Sistema integral desarrollado en Angular y .NET Core para centralizar los registros del cuerpo técnico, preparadores físicos y departamento médico del club deportivo.",
-      problem: "Dispersión de registros médicos en planillas físicas, falta de correlación entre fatiga física y rendimiento en partidos oficiales.",
-      decision: "Construí un panel web reactivo en Angular con backend en C# y base de datos relacional con cálculo automatizado de índices antropométricos y gráficos con Chart.js.",
-      tradeoff: "Digitalización estricta de fichas médicas previa a cada jornada competitiva.",
-      impact: "Centralizó el plantel de jugadores con fichas médicas y seguimiento de lesiones en un solo lugar.",
-      architectureOverview: "SPA en Angular consumiendo APIs seguras en .NET con base de datos relacional y gráficos interactivos.",
-      securityAndCompliance: "Aislamiento de fichas médicas confidenciales con acceso restringido exclusivamente al personal de salud.",
-      keyFeatures: [
-        "Ficha médica digital con control de lesiones y tratamientos",
-        "Registro de métricas antropométricas (VO2 Max, porcentaje de grasa)",
-        "Gestión de convocatorias, categorías deportivas y actas de partido",
-        "Radares de rendimiento físico por posición táctica"
-      ],
-      ndaDisclaimer: "Estructura de arquitectura descrita sin revelar identidades médicas ni contratos de atletas.",
-      metrics: ["Gestión Deportiva", "Fichas Médicas", "C# + Angular", "Analítica Deportiva"],
-      image: asset("assets/projects/scorecraft_preview.svg"),
-      technologies: ["Angular", "TypeScript", "C#", ".NET Core", "SQL Server", "Chart.js"],
-      architectureBadges: ["Sports Analytics", "Health Records", "Full Stack", "Medical Data"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/AnthonyPilatasig",
-      isFeatured: true,
-      screenshots: [
-        { url: asset("assets/projects/scorecraft_preview.svg"), title: "Dashboard de Monitoreo Físico", caption: "Seguimiento antropométrico, historial de lesiones y estadísticas de futbolistas" }
-      ]
-    },
-    {
       id: 7,
-      title: "DebtManager — Software Financiero C# Desktop",
-      client: "Proyecto de Ingeniería Personal",
+      title: "DebtManager — Asesor Financiero Personal (.NET 9 + Avalonia)",
+      client: "Proyecto personal",
       role: "Proyecto personal: diseño y desarrollo completos.",
       category: "desktop",
-      description: "Aplicación nativa de escritorio en C# .NET con SQLite cifrado local para control financiero, préstamos y amortizaciones, totalmente offline.",
-      longDescription: "Herramienta de escritorio nativa enfocada en la privacidad del usuario y en una respuesta rápida. Incluye simuladores de tablas de amortización (método francés y alemán), gráficos financieros y persistencia local.",
-      problem: "Dependencia constante de internet y preocupaciones de privacidad en plataformas financieras en la nube para control de cobros.",
-      decision: "Implementé una solución nativa en C# con motor de base de datos SQLite embebido y consultas LINQ optimizadas para una respuesta prácticamente instantánea.",
-      tradeoff: "Software de escritorio sin nube, priorizando velocidad y soberanía de los datos del usuario sobre la conveniencia de sincronizar en la nube.",
-      impact: "Cálculos financieros ágiles, portabilidad en un ejecutable ligero y control de deudas totalmente offline.",
-      architectureOverview: "Arquitectura en 3 capas nativa en .NET (Presentación WinForms, Lógica de Negocio Financiera y Repositorio SQLite).",
-      securityAndCompliance: "Base de datos local con cifrado de archivo y sin telemetría externa, priorizando la privacidad del usuario.",
+      description: "Aplicación multiplataforma en .NET 9 y Avalonia UI para controlar deudas, cuotas y flujo de caja, con una API en ASP.NET Core y PostgreSQL.",
+      longDescription: "Asesor financiero personal: registra créditos, calcula amortizaciones, controla fechas de corte y responde si un gasto nuevo cabe en el flujo de caja libre. El frontend es Avalonia UI (MVVM) y el backend una API de Minimal APIs con Clean Architecture y CQRS.",
+      problem: "Las listas de deudas no dicen si de verdad puedes asumir un gasto nuevo ni cuánto se reduce el plazo con un abono extraordinario.",
+      decision: "Separé una API en ASP.NET Core 9 (Clean Architecture, CQRS con MediatR, EF Core 9 sobre PostgreSQL) de un cliente Avalonia UI con MVVM (CommunityToolkit.Mvvm).",
+      tradeoff: "Tener API y cliente separados exige más estructura que una app de escritorio con base local, pero permite reutilizar la misma lógica desde PC, web o móvil.",
+      impact: "Muestra la salud financiera (ingresos frente a deudas) y calcula el efecto real de cada abono sobre el plazo del crédito.",
+      architectureOverview: "Clean Architecture (Domain, Application, Infrastructure, Api) con Minimal APIs, CQRS con MediatR, EF Core 9 sobre PostgreSQL y cliente Avalonia UI con MVVM.",
+      securityAndCompliance: "Proyecto personal con licencia MIT; los datos financieros quedan en la base PostgreSQL del propio usuario.",
       keyFeatures: [
-        "Generador de tablas de amortización con métodos francés, alemán y directo",
-        "Control de cobros, vencimientos y cálculo automático de intereses",
-        "Exportación de reportes a PDF y Excel con un solo clic",
-        "Módulo de respaldo y restauración integral de la base de datos local"
+        "Panel de salud financiera: ingresos frente a deudas",
+        "Registro de créditos con amortización y fechas de corte",
+        "Abonos extraordinarios con cálculo de la reducción real del plazo",
+        "Consulta de capacidad de endeudamiento según el flujo de caja libre"
       ],
-      ndaDisclaimer: "Software desarrollado de forma autónoma con código disponible en GitHub.",
-      metrics: ["Respuesta Instantánea", "Totalmente Offline", "Cifrado SQLite", "Cero Dependencias"],
+      ndaDisclaimer: "Proyecto personal con código disponible en GitHub.",
+      metrics: [".NET 9", "Avalonia UI", "CQRS + MediatR", "PostgreSQL"],
       image: asset("assets/projects/debtmanager_preview.webp"),
-      technologies: ["C#", ".NET Desktop", "SQLite", "LINQ", "Windows Forms"],
-      architectureBadges: ["Desktop Native", "Local DB Persistence", "Finance Engine", "Totalmente Offline"],
+      technologies: ["C#", ".NET 9", "Avalonia UI", "ASP.NET Core", "MediatR", "EF Core", "PostgreSQL"],
+      architectureBadges: ["Multiplataforma", "Clean Architecture", "CQRS", "MVVM"],
       liveUrl: "#",
       githubUrl: "https://github.com/AnthonyPilatasig/DebtManager",
       isFeatured: true,
       screenshots: [
-        { url: asset("assets/projects/debtmanager_preview.webp"), title: "Interfaz Financiera Desktop", caption: "Simulación de tablas de amortización, cobros y balances en C# nativo" }
-      ]
-    },
-    {
-      id: 8,
-      title: "AvialB / SIAT — Peritaje Vial Offline-First",
-      client: "Consultoría / Peritaje Vial",
-      role: "Diseñé la arquitectura offline-first y desarrollé la app con Ionic, Angular y C#.",
-      category: "mobile",
-      description: "Ecosistema móvil y web offline-first para levantamiento de accidentes de tránsito en campo con sincronización asíncrona.",
-      longDescription: "Aplicación híbrida desarrollada en Ionic, Angular y C# diseñada para peritos e investigadores viales que deben levantar información técnica en zonas rurales o carreteras sin cobertura móvil.",
-      problem: "Pérdida de conectividad celular en sitios de siniestros viales y lentitud en la transcripción de partes periciales tomados en papel.",
-      decision: "Diseñé una arquitectura Offline-First con base de datos local en el dispositivo y sincronización en segundo plano mediante colas de trabajo cuando se detecta conexión.",
-      tradeoff: "Desarrollo de lógica personalizada de resolución de conflictos y encolamiento asíncrono para garantizar la integridad de las evidencias periciales.",
-      impact: "Los informes periciales se levantan en el lugar del siniestro, con georreferenciación, aunque no haya señal.",
-      architectureOverview: "Cliente híbrido Ionic/Angular con SQLite local y backend de sincronización asíncrona en C# .NET.",
-      securityAndCompliance: "Inmutabilidad de marcas de tiempo y coordenadas GPS para asegurar la cadena de custodia legal de las pruebas periciales.",
-      keyFeatures: [
-        "Modo de trabajo totalmente desconectado, con persistencia local",
-        "Captura de fotografías de daños vehiculares con geolocalización y marcas temporales",
-        "Calculadora de velocidades de impacto y trayectorias basada en huellas de frenado",
-        "Sincronización automática por lotes al restablecerse la conectividad"
-      ],
-      ndaDisclaimer: "Metodologías de inspección y arquitectura documentadas sin exponer casos judiciales ni datos personales de involucrados.",
-      metrics: ["Offline-First", "Ionic + Angular", "Sync Asíncrona", "Cadena de Custodia"],
-      image: asset("assets/projects/siat_preview.svg"),
-      technologies: ["Ionic", "Angular", "TypeScript", "C#", ".NET Core", "SQL Server", "SQLite"],
-      architectureBadges: ["Offline-First", "Field Operations", "Async Sync", "Forensics"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/ItspetDev",
-      isFeatured: false,
-      screenshots: [
-        { url: asset("assets/projects/siat_preview.svg"), title: "App Móvil de Peritaje Vial", caption: "Levantamiento de siniestros, fotografías georreferenciadas y colas offline" }
+        { url: asset("assets/projects/debtmanager_preview.webp"), title: "Panel financiero", caption: "Deudas, cuotas y flujo de caja en Avalonia UI" }
       ]
     },
     {
@@ -540,67 +562,34 @@ export const portfolioData: IPortfolioData = {
     },
     {
       id: 10,
-      title: "Buscaminas POO Recursivo (Java Desktop)",
-      client: "Proyecto Algorítmico",
-      role: "Proyecto personal; lo uso como ejemplo en clases de algoritmos.",
+      title: "Buscaminas POO (Java, consola)",
+      client: "Examen práctico de POO — Universidad Politécnica Salesiana",
+      role: "Proyecto académico; lo uso como ejemplo en clases de POO.",
       category: "desktop",
-      description: "Juego nativo de escritorio aplicando POO y algoritmo de destape recursivo en matrices bidimensionales con control de estados.",
-      longDescription: "Implementación matemática del clásico Buscaminas que gestiona la dispersión aleatoria de minas, el cálculo de casillas adyacentes y el destape en cascada mediante llamadas recursivas.",
-      problem: "Manejar la expansión de casillas vacías en el tablero sin congelar la interfaz de usuario.",
-      decision: "Estructuré la lógica en matrices 2D con un algoritmo recursivo de búsqueda en profundidad acotada y eventos de Swing.",
-      tradeoff: "Interfaz gráfica nativa de Swing sin librerías externas para máxima portabilidad.",
-      impact: "Respuesta instantánea y código limpio para fines didácticos en algoritmos.",
-      architectureOverview: "Matriz bidimensional de celdas con algoritmo recursivo de inundación (Flood Fill) y despacho de eventos en Swing.",
-      securityAndCompliance: "Código abierto para demostración en cátedras de algoritmos.",
+      description: "Buscaminas de consola en Java con arquitectura MVC, excepciones propias, partidas guardadas y estadísticas.",
+      longDescription: "Implementación del clásico Buscaminas como examen final de Programación Orientada a Objetos en la UPS. Separa modelo (Juego, Tablero, Casilla, Jugador), vista de consola y controlador, y destapa en cascada las casillas vacías.",
+      problem: "Aplicar POO a un juego completo: validar cada entrada del usuario, guardar la partida y no mezclar la lógica con la forma de mostrarla.",
+      decision: "Usé MVC con un controlador que valida las entradas mediante excepciones propias (casilla ya descubierta, entrada fuera de rango, jugador sin nombre) y un gestor de guardado aparte.",
+      tradeoff: "Una interfaz de consola es menos vistosa que una gráfica, pero deja el foco en el modelo de clases y permite cambiar la vista sin tocar la lógica.",
+      impact: "Ejemplo completo y legible de MVC, excepciones y persistencia que reutilizo en clase.",
+      architectureOverview: "Modelo-Vista-Controlador: modelo del juego, VistaConsola, ControladorJuego y persistencia de partidas y estadísticas en archivos.",
+      securityAndCompliance: "Código abierto con fines didácticos.",
       keyFeatures: [
-        "Algoritmo de expansión recursiva (Flood Fill) para despeje de casillas",
-        "Generación pseudoaleatoria con distribución uniforme de minas",
-        "Control de cronómetro y banderas con detección de victoria/derrota",
-        "Cero dependencias externas: corre en cualquier JVM estándar"
+        "Destape en cascada de casillas vacías",
+        "Excepciones propias para cada entrada inválida",
+        "Guardar y continuar partidas",
+        "Estadísticas de juego exportadas a CSV y texto"
       ],
-      ndaDisclaimer: "Código didáctico libre de dependencias propietarias.",
-      metrics: ["Respuesta Instantánea", "Recursión en Matrices", "Swing Nativo", "Zero-Dependency"],
+      ndaDisclaimer: "Proyecto académico de código abierto.",
+      metrics: ["Java POO", "MVC", "Excepciones propias", "Partidas guardadas"],
       image: asset("assets/projects/buscaminas_preview.webp"),
-      technologies: ["Java", "Swing", "Recursividad", "Matrices 2D", "Event-Driven"],
-      architectureBadges: ["Algorithmic Engine", "Recursion", "Zero-Dependency", "Matrix 2D"],
+      technologies: ["Java", "POO", "MVC", "Excepciones", "Persistencia en archivos"],
+      architectureBadges: ["MVC", "POO", "Consola", "Didáctico"],
       liveUrl: "#",
-      githubUrl: "https://github.com/AnthonyPilatasig",
+      githubUrl: "https://github.com/AnthonyPilatasig/ExamenPractico_POO",
       isFeatured: false,
       screenshots: [
-        { url: asset("assets/projects/buscaminas_preview.webp"), title: "Tablero Recursivo en Swing", caption: "Destape algorítmico de casillas en matriz 2D" }
-      ]
-    },
-    {
-      id: 11,
-      title: "Bolsa de Empleo ISTPET — Portal de Ofertas Laborales",
-      client: "Instituto Superior Tecnológico Traversari",
-      role: "Desarrollador Full Stack del equipo: portal de estudiantes, CV y ofertas.",
-      category: "web",
-      description: "Portal que conecta a estudiantes y egresados con empresas: ofertas por carrera, currículum en línea y postulaciones.",
-      longDescription: "Aplicación web en Angular con backend en .NET 8 (Clean Architecture, CQRS con MediatR) sobre MySQL. Los estudiantes mantienen su hoja de vida y se postulan; las empresas publican ofertas filtradas por carrera.",
-      problem: "Las ofertas laborales llegaban por correo o redes sociales, sin filtro por carrera ni seguimiento de quién se postulaba.",
-      decision: "Separé el portal por rol (estudiante/egresado, empresa, administrador) con autenticación JWT, y modelé ofertas con requisitos, habilidades y carreras asociadas.",
-      tradeoff: "Un catálogo de habilidades y carreras centralizado exige mantenimiento, pero permite filtrar y emparejar ofertas con perfiles de forma consistente.",
-      impact: "Las ofertas quedan en un solo lugar, filtrables por carrera y ciudad, y cada estudiante puede seguir el estado de sus postulaciones.",
-      architectureOverview: ".NET 8 Web API con Clean Architecture, CQRS (MediatR), FluentValidation y EF Core (Pomelo MySQL); frontend Angular con rutas protegidas por rol.",
-      securityAndCompliance: "Autenticación JWT separada para usuarios y empresas, contraseñas con BCrypt y datos personales tratados considerando la LOPDP.",
-      keyFeatures: [
-        "Buscador de ofertas con filtros por carrera, ciudad y texto",
-        "Currículum en línea: formación, experiencia, referencias y habilidades",
-        "Registro de empresas y publicación de ofertas con requisitos",
-        "Seguimiento de postulaciones por parte del estudiante"
-      ],
-      ndaDisclaimer: "Las capturas usan datos ficticios. No se muestran datos reales de estudiantes ni de empresas.",
-      metrics: ["Angular", ".NET 8 + CQRS", "JWT por rol", "MySQL"],
-      image: asset("assets/projects/evidencias/bolsa_ofertas.webp"),
-      technologies: ["Angular", "TypeScript", ".NET 8", "C#", "MediatR", "FluentValidation", "EF Core", "MySQL", "JWT"],
-      architectureBadges: ["Portal Web", "Clean Architecture", "CQRS", "Roles"],
-      liveUrl: "#",
-      isFeatured: true,
-      screenshots: [
-        { url: asset("assets/projects/evidencias/bolsa_home.webp"), title: "Inicio del portal", caption: "Ofertas laborales agrupadas por carrera" },
-        { url: asset("assets/projects/evidencias/bolsa_ofertas.webp"), title: "Buscador de empleo", caption: "Captura con datos ficticios: ofertas con ciudad, vacantes y salario" },
-        { url: asset("assets/projects/evidencias/bolsa_perfil.webp"), title: "Currículum del estudiante", caption: "Captura con datos ficticios: datos personales y secciones del CV" }
+        { url: asset("assets/projects/buscaminas_preview.webp"), title: "Tablero del Buscaminas", caption: "Partida con destape en cascada" }
       ]
     }
   ]
