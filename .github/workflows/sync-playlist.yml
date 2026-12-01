@@ -3,7 +3,7 @@ name: Sync music playlist
 # Manual (Actions → Sync music playlist → Run workflow): reads the Spotify playlist, finds
 # each new song on YouTube, commits public/music/playlist.json and redeploys. No secrets
 # needed. YouTube sometimes blocks requests from cloud servers; if this run finds nothing,
-# run `npm run music:sync` on your own computer and commit the file instead.
+# run `pnpm run music:sync` on your own computer and commit the file instead.
 on:
   workflow_dispatch:
 
@@ -21,12 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: pnpm/action-setup@v4 # version comes from "packageManager" in package.json
+
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
       - name: Build playlist.json
-        run: npm run music:sync
+        run: pnpm run music:sync
 
       - name: Commit changes and redeploy
         env:
