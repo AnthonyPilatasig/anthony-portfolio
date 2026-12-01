@@ -9,7 +9,7 @@ export const portfolioData: IPortfolioData = {
     name: "Anthony David Pilatasig Macas",
     title: "Desarrollador Full Stack & Docente",
     subtitle: ".NET, Angular y React Native — del análisis al despliegue",
-    bio: "Desarrollador Full Stack en el ISTPET desde 2024. Fui desarrollador principal de AvialB / SIAT y del sistema de Talento Humano, y uno de los dos desarrolladores de «Mi ISTPET», la app del instituto publicada en Google Play. Trabajo con .NET, Angular y React Native, del análisis al despliegue, y desde 2025 enseño en la carrera de Desarrollo de Software.",
+    bio: "Soy desarrollador Full Stack en el equipo de software del ISTPET desde 2024. Según lo que necesite el proyecto, paso por el análisis, la base de datos, el backend, el frontend o el despliegue, con .NET, Angular y React Native. Con el equipo hemos llevado a producción sistemas que el instituto usa a diario, como la app «Mi ISTPET» en Google Play. Desde 2025 también enseño en la carrera de Desarrollo de Software, y sigo aprendiendo con proyectos propios.",
     tagline: "Construyo software que la gente usa a diario, y enseño a construirlo con casos reales.",
     location: "Quito, Ecuador (UTC-5)",
     email: "antpila3848@gmail.com",
