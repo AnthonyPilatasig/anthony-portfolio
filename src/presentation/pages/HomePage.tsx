@@ -100,8 +100,10 @@ export const HomePage: React.FC = () => {
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
 
       {/* ─── 01 / DEV IDENTITY HERO ─────────────────────────────── */}
+      {/* No entrance animation here: the hero is the largest content on first paint (LCP),
+          and starting it at opacity 0 delayed it by seconds on mobile. */}
       <motion.section
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={stagger}
         className="pt-32 md:pt-40 pb-16 border-b border-[var(--theme-border)] relative"
@@ -136,17 +138,14 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
+            {/* One-line value proposition first, then the concrete short bio. */}
+            <p className="text-lg sm:text-xl text-[var(--theme-ink)] leading-snug font-medium max-w-2xl">
+              {personal.tagline}
+            </p>
+
             <p className="text-base text-[var(--theme-ink-muted)] leading-relaxed font-light max-w-xl">
               {personal.bio}
             </p>
-
-            {/* Motto / Personal Quote */}
-            <div className="p-4 rounded-xl border border-[var(--theme-border-strong)] bg-[var(--theme-surface)]/80 relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--theme-accent)]" />
-              <p className="text-xs sm:text-sm font-mono text-[var(--theme-ink)] italic pl-2">
-                "{personal.tagline}"
-              </p>
-            </div>
 
             {/* Action Buttons & Socials */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -243,15 +242,15 @@ export const HomePage: React.FC = () => {
               <div className="grid grid-cols-2 gap-2 text-center font-mono">
                 <div className="p-2.5 rounded-lg bg-[var(--theme-bg)] border border-[var(--theme-border)]">
                   <span className="text-lg font-bold text-[var(--theme-ink)] block">
-                    <CountUp end={7} suffix="+" />
+                    <CountUp end={10} suffix="+" />
                   </span>
-                  <span className="text-[9px] text-[var(--theme-ink-muted)] uppercase">Sistemas &amp; Apps</span>
+                  <span className="text-[9px] text-[var(--theme-ink-muted)] uppercase">Sistemas en el ISTPET</span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-[var(--theme-bg)] border border-[var(--theme-border)]">
                   <span className="text-lg font-bold text-[var(--theme-ink)] block">
-                    <CountUp end={1.5} decimals={1} suffix=" años" />
+                    <CountUp end={1300} suffix="+" />
                   </span>
-                  <span className="text-[9px] text-[var(--theme-ink-muted)] uppercase">Como docente</span>
+                  <span className="text-[9px] text-[var(--theme-ink-muted)] uppercase">Commits en el ISTPET</span>
                 </div>
               </div>
             </div>

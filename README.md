@@ -9,7 +9,7 @@
 
 Bienvenido al repositorio oficial del portafolio profesional y resumen curricular de **Anthony David Pilatasig Macas** — **Desarrollador Full Stack & Ingeniero de Software en Formación**.
 
-Este repositorio almacena una aplicación web interactiva diseñada bajo un arquetipo visual **Linear Look / Bento Grid + Cyber Obsidian & Gold Amber**, inspirada en la arquitectura de portafolios de ingenieros Senior (`portfolio.jorgedoicela.com` / `jorgedoicela.com`).
+Este repositorio almacena una aplicación web interactiva diseñada bajo un arquetipo visual **Linear Look / Bento Grid + Cyber Obsidian & Gold Amber**.
 
 ---
 

@@ -271,7 +271,7 @@ export const ContactPage: React.FC = () => {
           >
             <span className="flex items-center gap-3">
               <FiLinkedin className="w-5 h-5 text-[var(--theme-accent)]" />
-              <span className="text-xs font-mono text-[var(--theme-ink)]">LinkedIn Profile</span>
+              <span className="text-xs font-mono text-[var(--theme-ink)]">LinkedIn</span>
             </span>
             <span className="text-[var(--theme-ink-muted)] group-hover:text-[var(--theme-accent)] transition-colors">↗</span>
           </a>
@@ -284,7 +284,7 @@ export const ContactPage: React.FC = () => {
           >
             <span className="flex items-center gap-3">
               <SiTwitch className="w-5 h-5 text-[#9146FF]" />
-              <span className="text-xs font-mono text-[var(--theme-ink)]">Twitch Streams</span>
+              <span className="text-xs font-mono text-[var(--theme-ink)]">Twitch</span>
             </span>
             <span className="text-[var(--theme-ink-muted)] group-hover:text-[#9146FF] transition-colors">↗</span>
           </a>

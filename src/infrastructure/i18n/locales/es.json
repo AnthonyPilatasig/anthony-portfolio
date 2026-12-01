@@ -11,7 +11,7 @@
   },
   "home": {
     "profileBadge": "Desarrollo & Docencia",
-    "subtitle": "Desarrollador Full Stack (Angular, React, Ionic, .NET) y docente",
+    "subtitle": "Desarrollador Full Stack (.NET, Angular, React Native) y docente",
     "viewAll": "Ver todos ({{count}})"
   },
   "hero": {
@@ -84,8 +84,8 @@
   "hub": {
     "badge": "Navegación",
     "title": "Explora mi Portafolio",
-    "projectsDesc": "Mi ISTPET (Google Play), Gacad ERP, RRHH, Scorecraft CDMI, AvialB SIAT y DebtManager.",
-    "experienceDesc": "Experiencia en ISTPET, CDMI Scorecraft, SIAT Policía Nacional y formación académica.",
+    "projectsDesc": "Mi ISTPET (Google Play), GAcad, Talento Humano, Scorecraft, AvialB / SIAT y DebtManager.",
+    "experienceDesc": "Desarrollo Full Stack en el ISTPET, docencia a tiempo parcial y formación académica.",
     "aboutDesc": "Quién soy, cómo trabajo y mis proyectos personales.",
     "terminalDesc": "Terminal interactiva para explorar el portafolio con comandos."
   },

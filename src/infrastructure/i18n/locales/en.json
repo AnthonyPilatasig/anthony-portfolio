@@ -11,7 +11,7 @@
   },
   "home": {
     "profileBadge": "Development & Teaching",
-    "subtitle": "Full Stack Developer (Angular, React, Ionic, .NET) and teacher",
+    "subtitle": "Full Stack Developer (.NET, Angular, React Native) and teacher",
     "viewAll": "View all ({{count}})"
   },
   "hero": {
@@ -84,8 +84,8 @@
   "hub": {
     "badge": "Navigation",
     "title": "Explore My Portfolio",
-    "projectsDesc": "Mi ISTPET (Google Play), Gacad ERP, RRHH, Scorecraft CDMI, AvialB SIAT, and DebtManager.",
-    "experienceDesc": "Experience at ISTPET, CDMI Scorecraft, SIAT National Police, and academic education.",
+    "projectsDesc": "Mi ISTPET (Google Play), GAcad, HR, Scorecraft, AvialB / SIAT and DebtManager.",
+    "experienceDesc": "Full Stack work at ISTPET, part-time teaching and academic background.",
     "aboutDesc": "Who I am, how I work and my side projects.",
     "terminalDesc": "Interactive terminal to explore the portfolio with commands."
   },
@@ -270,7 +270,7 @@
     {
       "id": 6,
       "title": "Scorecraft — Sports & Medical Platform (CDMI)",
-      "client": "Club Deportivo Miguel Iturralde",
+      "client": "ISTPET — Club Deportivo Miguel Iturralde youth divisions",
       "description": "Web platform for physical monitoring, injury history, anthropometric measurements, and player statistics.",
       "longDescription": "Comprehensive system built in Angular and .NET Core to centralize records for the coaching staff, physical trainers, and medical department of the sports club.",
       "problem": "Medical records scattered across physical spreadsheets, with no correlation between physical fatigue and match performance.",
@@ -286,31 +286,31 @@
     },
     {
       "id": 7,
-      "title": "DebtManager — C# Desktop Finance Software",
-      "client": "Personal Engineering Project",
-      "description": "Native C# .NET desktop app with locally encrypted SQLite for financial control, loans, and amortization, fully offline.",
-      "longDescription": "Desktop tool focused on user privacy and a fast response. Includes amortization table simulators (French and German methods), financial charts, and local persistence.",
-      "problem": "Constant internet dependency and privacy concerns with cloud-based finance platforms for managing collections.",
-      "decision": "Implemented a native C# solution with an embedded SQLite database engine and LINQ queries optimized for a near-instant response.",
-      "tradeoff": "Desktop software with no cloud, prioritizing speed and data ownership over the convenience of cloud sync.",
-      "impact": "Fast financial calculations, full portability in a lightweight executable, and fully offline debt tracking.",
+      "title": "DebtManager — Personal Finance Advisor (.NET 9 + Avalonia)",
+      "client": "Personal project",
+      "description": "Cross-platform app built with .NET 9 and Avalonia UI to track debts, installments and cash flow, backed by an ASP.NET Core API and PostgreSQL.",
+      "longDescription": "Personal finance advisor: records loans, computes amortization, tracks due dates and tells you whether a new expense fits your free cash flow. Avalonia UI (MVVM) frontend and a Minimal APIs backend with Clean Architecture and CQRS.",
+      "problem": "Debt lists don't tell you whether you can really afford a new expense or how much an extra payment shortens the loan.",
+      "decision": "Split an ASP.NET Core 9 API (Clean Architecture, CQRS with MediatR, EF Core 9 on PostgreSQL) from an Avalonia UI client using MVVM (CommunityToolkit.Mvvm).",
+      "tradeoff": "A separate API and client need more structure than a desktop app with a local database, but the same logic can be reused from PC, web or mobile.",
+      "impact": "Shows financial health (income vs. debt) and computes the real effect of each extra payment on the loan term.",
       "metrics": [
-        "Instant Response",
-        "Fully Offline",
-        "SQLite Encryption",
-        "Zero Dependencies"
+        ".NET 9",
+        "Avalonia UI",
+        "CQRS + MediatR",
+        "PostgreSQL"
       ]
     },
     {
       "id": 8,
       "title": "AvialB / SIAT — Offline-First Traffic Investigation",
-      "client": "Consulting / Traffic Accident Investigation",
+      "client": "ISTPET — Traffic Accident Investigation Unit",
       "description": "Offline-first mobile and web ecosystem for field traffic-accident reporting with asynchronous sync.",
       "longDescription": "Hybrid app built with Ionic, Angular, and C# for traffic investigators who need to gather technical evidence in rural areas or roads without mobile coverage.",
       "problem": "Loss of cellular connectivity at accident sites and slow transcription of expert reports originally taken on paper.",
       "decision": "Designed an offline-first architecture with an on-device local database and background sync through work queues once a connection is detected.",
       "tradeoff": "Custom conflict-resolution and asynchronous queueing logic was needed to preserve the integrity of forensic evidence.",
-      "impact": "Digitized expert reports directly at the accident site with geolocation, notably reducing delivery times.",
+      "impact": "Expert reports are gathered at the accident site, with geolocation, even without signal.",
       "metrics": [
         "Offline-First",
         "Ionic + Angular",
@@ -337,58 +337,48 @@
     },
     {
       "id": 10,
-      "title": "Recursive OOP Minesweeper (Java Desktop)",
-      "client": "Algorithmic Project",
-      "description": "Native desktop game applying OOP and a recursive flood-fill algorithm on 2D matrices with state control.",
-      "longDescription": "A mathematical implementation of the classic Minesweeper that manages random mine distribution, adjacent-cell calculation, and cascading reveals through recursive calls.",
-      "problem": "Handling the expansion of empty cells on the board without freezing the UI.",
-      "decision": "Structured the logic around 2D matrices with a bounded recursive depth-first search algorithm and Swing event handling.",
-      "tradeoff": "Native Swing interface with no external libraries, for maximum portability.",
-      "impact": "Instant response and clean code for teaching purposes in algorithms.",
+      "title": "OOP Minesweeper (Java, console)",
+      "client": "OOP practical exam — Universidad Politécnica Salesiana",
+      "description": "Console Minesweeper in Java with MVC, custom exceptions, saved games and statistics.",
+      "longDescription": "Classic Minesweeper built as the final OOP exam at UPS. It separates the model (Game, Board, Cell, Player), a console view and a controller, and reveals empty cells in cascade.",
+      "problem": "Apply OOP to a complete game: validate every user input, save the game and keep the logic apart from how it is displayed.",
+      "decision": "Used MVC with a controller that validates input through custom exceptions (cell already revealed, input out of range, player without a name) and a separate save manager.",
+      "tradeoff": "A console UI is less flashy than a graphical one, but keeps the focus on the class model and lets the view change without touching the logic.",
+      "impact": "A complete, readable example of MVC, exceptions and persistence that I reuse in class.",
       "metrics": [
-        "Instant Response",
-        "Recursion on Matrices",
-        "Native Swing",
-        "Zero-Dependency"
+        "Java OOP",
+        "MVC",
+        "Custom exceptions",
+        "Saved games"
       ]
     }
   ],
   "experienceData": [
     {
       "id": 1,
-      "role": "Full Stack Developer & Mobile Lead",
+      "role": "Full Stack Developer",
       "company": "Higher Technological Institute Mayor Pedro Traversari (ISTPET)",
       "period": "May 2024 - Present",
-      "description": "Lead the development of the institution's key applications, including the official mobile app and the modernization of its core systems.",
+      "description": "I'm part of the institute's six-developer software team; we work with Git Flow, pull requests and code review. I work on analysis, databases, backend, frontend and deployment, including the official mobile app.",
       "achievements": [
-        "Developed and published the «Mi ISTPET» mobile app on Google Play Store (React Native Expo | .NET 8), which digitized the student ID card with QR code and live lookups.",
-        "Modernized the Institutional Academic ERP (Gacad) with C#, Angular, and Clean Architecture/CQRS over legacy databases, for enrollment and faculty workload management.",
-        "Implemented the integrated HR system in Angular and .NET 8 with MySQL, for contracts and digital employee records.",
-        "Developed the institutional Job Board, AMMI Online, and automated the scholarship regulation workflow (Institutional Welfare).",
-        "Set up CI/CD pipelines in Azure DevOps with Git Flow and documented RESTful APIs with Swagger."
+        "Mi ISTPET (Google Play): one of the two developers on the app, contributing over half of the code. I owned the teacher portal, unified sign-in, the dynamic-QR ID card, schedules and IIS deployment.",
+        "AvialB / SIAT: lead developer in a two-person team. Restructured the .NET 8 API around Clean Architecture and CQRS, modernized the offline-first app, and defined branching, ADRs and the data-protection guide.",
+        "Scorecraft: in a five-person team, built most of the backend (data model, medical, psychological and economic records, and registrations).",
+        "Human Resources: lead developer. Reorganized the backend into layers and built contracts, teacher-hour allocation and offboarding.",
+        "As part of the team, contributed to Data Update (encrypted bank accounts and payroll import), AMMI Online, GAcad, SIPLECE 2.0, Student Welfare, Job Board and Graduation.",
+        "Prepared the institutional GitLab CI/CD templates for the team (k3s runner, Harbor, IIS deployment and store publishing with Fastlane). Earlier, set up Azure DevOps pipelines with Git Flow."
       ]
     },
     {
       "id": 2,
-      "role": "Technical Higher Education Professor — Software Development",
+      "role": "Part-time Teacher — Software Development",
       "company": "Higher Technological Institute Mayor Pedro Traversari",
       "period": "October 2025 - Present",
-      "description": "Teach practical courses on algorithms, object-oriented programming, and software project evaluation using Git and GitHub.",
+      "description": "Part-time teacher in the Software Development program. Each term I teach a different course: Programming Fundamentals, Object-Oriented Programming and, this semester, Web Systems.",
       "achievements": [
-        "Hands-on instruction on algorithmic paradigms and OOP design and implementation.",
-        "Promoted good engineering practices by evaluating student projects and GitHub repositories.",
-        "Technical mentoring for capstone student projects."
-      ]
-    },
-    {
-      "id": 3,
-      "role": "Full Stack Developer (Sector Projects)",
-      "company": "Club Deportivo Miguel Iturralde (CDMI) & SIAT / AvialB",
-      "period": "2023 - 2024",
-      "description": "Developed web and mobile solutions for sports management and field traffic-accident investigation.",
-      "achievements": [
-        "Scorecraft (CDMI): Designed and developed the platform in C# and Angular to centralize sports metrics, registrations, and medical records.",
-        "AvialB / SIAT: Designed an offline-first ecosystem (Ionic, Angular, C#) with asynchronous local-to-server sync for field traffic-accident reporting without a connection."
+        "I explain every topic with real-world examples and cases from daily work, such as teamwork and legacy code.",
+        "I assess with small, creative projects that students build in teams on GitHub, with AI as support.",
+        "I mentor end-of-term projects. Course materials are shared on the institutional LMS."
       ]
     },
     {
@@ -396,10 +386,10 @@
       "role": "Mobile Developer Intern",
       "company": "Universidad de Especialidades Turísticas (UDET)",
       "period": "March 2022 - March 2023",
-      "description": "Developed a cross-platform mobile application in Xamarin and integrated institutional RESTful services.",
+      "description": "Built a cross-platform mobile app in Xamarin connected to the university REST services.",
       "achievements": [
-        "Built cross-platform mobile modules in Xamarin.",
-        "Integrated RESTful endpoints for university procedure lookups."
+        "Built modules of the cross-platform app in Xamarin (C#).",
+        "Integrated the university REST services to look up procedures from the phone."
       ]
     }
   ],

@@ -89,7 +89,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={toggleLanguage}
             className="px-2.5 py-1 text-xs font-mono text-[var(--theme-ink-muted)] hover:text-[var(--theme-ink)] border border-[var(--theme-border)] rounded-md transition-colors hover:border-[var(--theme-border-strong)]"
-            aria-label="Cambiar idioma"
+            aria-label={i18n.language === 'es' ? 'EN — cambiar idioma a inglés' : 'ES — switch language to Spanish'}
           >
             {i18n.language === 'es' ? 'EN' : 'ES'}
           </button>

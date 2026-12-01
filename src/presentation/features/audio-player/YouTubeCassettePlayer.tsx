@@ -25,6 +25,10 @@ export const YouTubeCassettePlayer: React.FC<{ playlist: MusicPlaylist }> = ({ p
   const [minimized, setMinimized] = useState(isSmallScreen);
   const [tapeCounter, setTapeCounter] = useState(0);
   const [unavailable, setUnavailable] = useState(false);
+  // YouTube's player weighs ~1 MB, so it is only loaded once the visitor shows interest
+  // (hover, focus or tap on the player) instead of on every page view.
+  const [activated, setActivated] = useState(false);
+  const pendingPlayRef = useRef(false);
 
   const hostRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
@@ -38,8 +42,11 @@ export const YouTubeCassettePlayer: React.FC<{ playlist: MusicPlaylist }> = ({ p
     setIndex(((next % tracks.length) + tracks.length) % tracks.length);
   }, [tracks.length]);
 
-  // Create the player once.
+  const activate = useCallback(() => setActivated(true), []);
+
+  // Create the player once, the first time the visitor shows interest in it.
   useEffect(() => {
+    if (!activated) return;
     let cancelled = false;
     const host = hostRef.current;
     if (!host) return;
@@ -55,7 +62,15 @@ export const YouTubeCassettePlayer: React.FC<{ playlist: MusicPlaylist }> = ({ p
         host: 'https://www.youtube-nocookie.com',
         playerVars: { playsinline: 1, rel: 0, controls: 1 },
         events: {
-          onReady: () => { if (!cancelled) setReady(true); },
+          onReady: () => {
+            if (cancelled) return;
+            setReady(true);
+            if (pendingPlayRef.current) {
+              pendingPlayRef.current = false;
+              startedRef.current = true;
+              playerRef.current?.playVideo();
+            }
+          },
           onStateChange: ({ data }) => {
             if (data === YT_STATE.PLAYING) {
               errorsRef.current = 0;
@@ -84,7 +99,7 @@ export const YouTubeCassettePlayer: React.FC<{ playlist: MusicPlaylist }> = ({ p
     };
     // The player is created once; track changes go through loadVideoById below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [activated]);
 
   // Switch video when the track changes (autoplay only after the visitor pressed play).
   useEffect(() => {
@@ -104,7 +119,12 @@ export const YouTubeCassettePlayer: React.FC<{ playlist: MusicPlaylist }> = ({ p
 
   const togglePlay = () => {
     const player = playerRef.current;
-    if (!player) return;
+    if (!player || !ready) {
+      // First press: load YouTube and start playing as soon as it is ready.
+      pendingPlayRef.current = true;
+      activate();
+      return;
+    }
     if (isPlaying) player.pauseVideo();
     else {
       startedRef.current = true;
@@ -112,10 +132,17 @@ export const YouTubeCassettePlayer: React.FC<{ playlist: MusicPlaylist }> = ({ p
     }
   };
 
-  const statusLabel = isBuffering ? 'CARGANDO…' : isPlaying ? 'REPRODUCIENDO' : 'PAUSADO';
+  const loading = activated && !ready;
+  const statusLabel = loading || isBuffering ? 'CARGANDO…' : isPlaying ? 'REPRODUCIENDO' : 'PAUSADO';
 
   return (
-    <aside aria-label="Reproductor de música" className="fixed bottom-3 right-3 z-40 font-mono select-none">
+    <aside
+      aria-label="Reproductor de música"
+      className="fixed bottom-3 right-3 z-40 font-mono select-none"
+      onPointerEnter={activate}
+      onFocusCapture={activate}
+      onTouchStart={activate}
+    >
       {/* Off-screen YouTube player (audio only). Outside the panel so minimizing — which
           hides the panel — never interrupts the music. */}
       <div
@@ -154,8 +181,7 @@ export const YouTubeCassettePlayer: React.FC<{ playlist: MusicPlaylist }> = ({ p
         <button
           type="button"
           onClick={togglePlay}
-          disabled={!ready}
-          className="block w-full text-left cursor-pointer disabled:cursor-wait"
+          className="block w-full text-left cursor-pointer"
           aria-label={isPlaying ? 'Pausar música' : 'Reproducir música'}
         >
           <PixelCassette
@@ -178,18 +204,17 @@ export const YouTubeCassettePlayer: React.FC<{ playlist: MusicPlaylist }> = ({ p
 
         <div className="flex items-center justify-between gap-1 pt-1 border-t border-[#1e293b] text-[11px]">
           <div className="flex items-center gap-1">
-            <button onClick={() => goTo(index - 1)} disabled={!ready} className="p-1.5 rounded hover:bg-slate-700 disabled:opacity-40" aria-label="Canción anterior">
+            <button onClick={() => goTo(index - 1)} className="p-1.5 rounded hover:bg-slate-700" aria-label="Canción anterior">
               <FiSkipBack className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={togglePlay}
-              disabled={!ready}
-              className={`flex items-center gap-1 px-2 py-1 rounded-[2px] font-black text-black disabled:opacity-50 ${isPlaying ? 'bg-amber-400 hover:bg-amber-300' : 'bg-[#10b981] hover:bg-[#34d399]'}`}
+              className={`flex items-center gap-1 px-2 py-1 rounded-[2px] font-black text-black ${isPlaying ? 'bg-amber-400 hover:bg-amber-300' : 'bg-[#10b981] hover:bg-[#34d399]'}`}
             >
-              {!ready ? <FiLoader className="w-3 h-3 animate-spin" /> : isPlaying ? <FiPause className="w-3 h-3 fill-black" /> : <FiPlay className="w-3 h-3 fill-black" />}
-              <span>{!ready ? 'CARGANDO' : isPlaying ? 'PAUSAR' : 'REPRODUCIR'}</span>
+              {loading ? <FiLoader className="w-3 h-3 animate-spin" /> : isPlaying ? <FiPause className="w-3 h-3 fill-black" /> : <FiPlay className="w-3 h-3 fill-black" />}
+              <span>{loading ? 'CARGANDO' : isPlaying ? 'PAUSAR' : 'REPRODUCIR'}</span>
             </button>
-            <button onClick={() => goTo(index + 1)} disabled={!ready} className="p-1.5 rounded hover:bg-slate-700 disabled:opacity-40" aria-label="Canción siguiente">
+            <button onClick={() => goTo(index + 1)} className="p-1.5 rounded hover:bg-slate-700" aria-label="Canción siguiente">
               <FiSkipForward className="w-3.5 h-3.5" />
             </button>
           </div>

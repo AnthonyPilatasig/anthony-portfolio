@@ -18,7 +18,7 @@ const defaultImage = () =>
     : portfolioData.personal.avatar;
 
 export const SEO = ({
-  title = `${portfolioData.personal.name} — Full Stack & Software Architect Portfolio`,
+  title = `${portfolioData.personal.name} — Desarrollador Full Stack & Docente`,
   description = `${portfolioData.personal.title}. Especializado en .NET 8, Clean Architecture, CQRS, Angular, React Native, Gacad, Mi ISTPET y Software Nativo de Escritorio en Quito, Ecuador.`,
   image = defaultImage(),
 }: SEOProps) => {
