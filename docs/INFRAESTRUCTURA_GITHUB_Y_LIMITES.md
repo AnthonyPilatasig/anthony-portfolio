@@ -19,9 +19,9 @@ El proyecto opera bajo una arquitectura **Zero-Server / Static Edge**:
 ┌──────────────────────────────────────────────┐
 │       GITHUB ACTIONS RUNNER (Ubuntu)         │
 │  - 2 vCPU · 7 GB RAM · 14 GB SSD             │
-│  - Checkout + Setup Node 20 (npm cache)      │
-│  - Tests unitarios: npx vitest run           │
-│  - Compilación: npm run build (Vite 8)       │
+│  - Checkout + Setup Node 20 (pnpm cache)     │
+│  - Tests unitarios: pnpm test                │
+│  - Compilación: pnpm run build (Vite 8)      │
 │  - Generación de bundle en ./dist            │
 └──────────────────────┬───────────────────────┘
                        │
@@ -77,6 +77,6 @@ GitHub Pages actúa como un servidor de contenido estático respaldado por Fastl
 ## 5. Estrategia de Caché en el Pipeline de CI/CD
 
 En `.github/workflows/deploy.yml` hemos optimizado los tiempos de ejecución:
-1. **`cache: 'npm'` en `actions/setup-node`:** Reutiliza las dependencias de `node_modules` entre ejecuciones, reduciendo el tiempo de `npm ci` de 45 segundos a menos de **8 segundos**.
+1. **`cache: 'pnpm'` en `actions/setup-node`:** Reutiliza el almacén de pnpm entre ejecuciones, así `pnpm install --frozen-lockfile` no vuelve a descargar los paquetes.
 2. **`cancel-in-progress: false`:** Garantiza que los despliegues a producción sean atómicos y no dejen artefactos a medias.
 3. **Validación automática de calidad:** Ejecuta la suite de pruebas unitarias (`vitest`) antes de compilar; si un test falla, el pipeline detiene el despliegue protegiendo la versión pública.
