@@ -183,5 +183,225 @@
   },
   "projectsData": [],
   "experienceData": [],
-  "educationData": []
+  "educationData": [],
+  "aboutPage": {
+    "seoTitle": "Sobre mí — Anthony Pilatasig",
+    "seoDesc": "Desarrollador Full Stack y docente en Quito, Ecuador. Mi historia, cómo trabajo en equipo y qué disfruto fuera del código.",
+    "badge": "Sobre mí",
+    "title": "Hola, soy Anthony.",
+    "lead": "Desarrollador Full Stack y docente en Quito. Una persona tranquila a la que le gusta entender bien las cosas antes de construirlas.",
+    "storyTitle": "De los videojuegos al software que se usa todos los días",
+    "story": [
+      "Empecé a programar por curiosidad: quería entender cómo funcionaban los videojuegos que jugaba. Esa curiosidad sigue marcando mi forma de trabajar. Antes de escribir código trato de entender el problema completo, y prefiero una solución simple que el equipo pueda mantener a una ingeniosa que nadie entienda después.",
+      "Desde 2024 soy desarrollador Full Stack en el equipo de software del ISTPET. Según lo que necesite el proyecto trabajo en análisis, base de datos, backend, frontend o despliegue, con .NET, Angular y React Native. Con el equipo construimos sistemas que el instituto usa a diario, entre ellos la app Mi ISTPET, publicada en Google Play.",
+      "Desde octubre de 2025 también doy clases en la carrera de Desarrollo de Software. Explicar un tema a alguien que lo ve por primera vez me obliga a entenderlo mejor, y eso se nota en cómo escribo código: claro antes que impresionante. Al mismo tiempo estudio Ingeniería en Software en la Universidad Politécnica Salesiana."
+    ],
+    "howTitle": "Cómo trabajo",
+    "how": [
+      {
+        "title": "Primero entiendo el contexto",
+        "desc": "Leo el código y los datos que ya existen, incluidos los heredados, antes de proponer un cambio."
+      },
+      {
+        "title": "En equipo y con revisión",
+        "desc": "Trabajo con ramas, pull requests y revisión de código, para que cualquiera del equipo pueda continuar lo que hago."
+      },
+      {
+        "title": "Simple y mantenible",
+        "desc": "Uso Clean Architecture o CQRS cuando el proyecto lo necesita, no por costumbre, y acompaño los cambios con pruebas."
+      },
+      {
+        "title": "Lo dejo por escrito",
+        "desc": "Lo que aprendo lo convierto en plantillas, guías o decisiones documentadas que el equipo puede reutilizar."
+      }
+    ],
+    "timelineTitle": "Trayectoria",
+    "timeline": [
+      {
+        "period": "En curso",
+        "title": "Ingeniería en Software",
+        "place": "Universidad Politécnica Salesiana",
+        "desc": "Estudio la carrera mientras trabajo y doy clases."
+      },
+      {
+        "period": "2025 – 2026",
+        "title": "Curso «Desarrollo de Aplicaciones con IA»",
+        "place": "ISTPET Educación Continua",
+        "desc": "Para 21 estudiantes de bachillerato técnico de la Academia Militar General Miguel Iturralde."
+      },
+      {
+        "period": "Oct 2025 – actualidad",
+        "title": "Docente a tiempo parcial",
+        "place": "ISTPET",
+        "desc": "Fundamentos de Programación, POO y Sistemas Web en la carrera de Desarrollo de Software."
+      },
+      {
+        "period": "May 2024 – actualidad",
+        "title": "Desarrollador Full Stack",
+        "place": "ISTPET",
+        "desc": "Sistemas institucionales y la app Mi ISTPET, en un equipo que trabaja con Git Flow, revisión de código y CI/CD."
+      },
+      {
+        "period": "Mar 2022 – Mar 2023",
+        "title": "Pasante de desarrollo móvil",
+        "place": "UDET",
+        "desc": "Mi primera experiencia profesional: módulos de una app en Xamarin (C#) conectada a servicios REST."
+      }
+    ],
+    "outsideTitle": "Fuera del código",
+    "outside": "Soy una persona tranquila y disfruto de las cosas sencillas. Juego Genshin Impact y Zenless Zone Zero, veo anime de vez en cuando y casi siempre tengo música de fondo. También me gusta leer, escribir y dibujar, y a veces transmito en Twitch.",
+    "interests": [
+      "Videojuegos",
+      "Música",
+      "Lectura",
+      "Escritura",
+      "Dibujo",
+      "Anime"
+    ],
+    "twitchCta": "Ver mi canal de Twitch",
+    "facts": {
+      "location": "Ubicación",
+      "localTime": "Hora local",
+      "languages": "Idiomas",
+      "languagesValue": "Español (nativo) · Inglés (B1)",
+      "role": "Rol",
+      "roleValue": "Full Stack y docente",
+      "education": "Formación",
+      "educationValue": "Tecnólogo en Desarrollo de Software",
+      "openTo": "Abierto a",
+      "openToValue": "Empleo, consultoría y clases"
+    },
+    "ctaTitle": "¿Quieres ver lo que he construido con el equipo?",
+    "ctaProjects": "Ver proyectos",
+    "ctaContact": "Escribirme"
+  },
+  "teachingPage": {
+    "seoTitle": "Docencia — Anthony Pilatasig",
+    "seoDesc": "Docente a tiempo parcial en la carrera de Desarrollo de Software del ISTPET desde octubre de 2025: materias por período, curso de desarrollo con IA y forma de enseñar.",
+    "badge": "Docencia",
+    "title": "Enseño a programar con casos reales.",
+    "lead": "Desde octubre de 2025 soy docente a tiempo parcial en la carrera de Desarrollo de Software del ISTPET. Llevo al aula lo que hago cada día como desarrollador, para que lo aprendido se parezca al trabajo en un equipo real.",
+    "stats": [
+      {
+        "value": "Oct 2025",
+        "label": "Docente desde"
+      },
+      {
+        "value": "8",
+        "label": "Materias dictadas"
+      },
+      {
+        "value": "21",
+        "label": "Estudiantes en el curso de IA"
+      }
+    ],
+    "periodsTitle": "Materias que he dictado",
+    "periodsIntro": "Cada período me asignan materias distintas. Los materiales se comparten en el EVA institucional.",
+    "periods": [
+      {
+        "period": "Período actual",
+        "subject": "Sistemas Web",
+        "desc": "Aplicaciones web completas, con frontend, backend y base de datos, desarrolladas como proyectos en equipo en GitHub.",
+        "tags": [
+          "Frontend",
+          "Backend",
+          "Bases de datos"
+        ]
+      },
+      {
+        "period": "Abr – Sep 2026",
+        "subject": "Programación Orientada a Objetos",
+        "desc": "Clases, herencia, polimorfismo e interfaces en Java, con tutorías grupales cada semana para revisar los avances.",
+        "tags": [
+          "POO",
+          "Java",
+          "Tutorías"
+        ]
+      },
+      {
+        "period": "Oct 2025 – Mar 2026",
+        "subject": "Fundamentos de Programación",
+        "desc": "Primer nivel: lógica, algoritmos y Java, desde las estructuras de control hasta arreglos, cadenas y archivos. Por ejemplo, construimos en el laboratorio un sistema de gestión de clientes con arreglos.",
+        "tags": [
+          "Java",
+          "Algoritmos",
+          "Lógica"
+        ]
+      },
+      {
+        "period": "Oct 2025 – Mar 2026",
+        "subject": "Docente de reemplazo",
+        "desc": "Cuando un docente dejó la carrera, me designaron para cubrir sus materias: Business Intelligence, Control de Calidad y Auditoría Informática, Programación Web I y Sistemas de Gestión de Bases de Datos I y II.",
+        "tags": [
+          "BI",
+          "Calidad de software",
+          "Web",
+          "Bases de datos"
+        ]
+      }
+    ],
+    "courseTitle": "Educación continua",
+    "course": {
+      "name": "Desarrollo de Aplicaciones con IA",
+      "org": "ISTPET Educación Continua · Academia Militar General Miguel Iturralde",
+      "period": "Año lectivo 2025-2026",
+      "desc": "Planifiqué y dicté un curso para 21 estudiantes de tercero de bachillerato técnico en Informática. Aprendieron a usar asistentes de IA con criterio: ingeniería de prompts, HTML, CSS y JavaScript, consumo de APIs y depuración, hasta publicar y presentar un proyecto propio.",
+      "tags": [
+        "IA generativa",
+        "Ingeniería de prompts",
+        "HTML · CSS · JS",
+        "GitHub"
+      ]
+    },
+    "flowTitle": "Así es una clase",
+    "flow": [
+      {
+        "title": "Un problema real",
+        "desc": "Empezamos con una situación concreta que el tema ayuda a resolver."
+      },
+      {
+        "title": "El concepto",
+        "desc": "Explico la idea con ejemplos cotidianos y, cuando ayuda, con código en vivo."
+      },
+      {
+        "title": "Práctica guiada",
+        "desc": "Resolvemos juntos un ejercicio y comentamos los errores más comunes."
+      },
+      {
+        "title": "Proyecto propio",
+        "desc": "Cada estudiante o equipo aplica el tema en una idea suya, con la IA como apoyo."
+      },
+      {
+        "title": "Revisión en GitHub",
+        "desc": "Reviso el repositorio: avance, commits y cómo se repartió el trabajo."
+      }
+    ],
+    "evalTitle": "Cómo evalúo",
+    "evalIntro": "Prefiero proyectos pequeños y creativos a los exámenes de memoria. No hay una única respuesta correcta: cada estudiante decide qué construir dentro del tema.",
+    "evalCriteria": [
+      "El proyecto resuelve el problema planteado y funciona.",
+      "La idea es propia; si se usó IA, el estudiante explica cómo.",
+      "El historial en GitHub muestra trabajo constante y en equipo.",
+      "El estudiante puede explicar su código y sus decisiones."
+    ],
+    "reposTitle": "Repositorios de clase",
+    "reposIntro": "Material público que uso en clase. Los proyectos de los estudiantes viven en sus propios repositorios.",
+    "repos": [
+      {
+        "name": "Fundamentos de Programación",
+        "desc": "Ejercicios de lógica y estructuras de control trabajados en clase."
+      },
+      {
+        "name": "Programación Orientada a Objetos",
+        "desc": "Clases, herencia, polimorfismo e interfaces, paso a paso."
+      },
+      {
+        "name": "Examen práctico: Buscaminas en consola",
+        "desc": "Ejemplo de proyecto evaluado: matrices y recursión en Java."
+      }
+    ],
+    "ctaTitle": "¿Buscas un docente, un taller o una mentoría?",
+    "ctaDesc": "Puedo dar clases de programación, talleres de Git y GitHub o de desarrollo con IA, o acompañar a un equipo en su proyecto.",
+    "ctaButton": "Escribirme"
+  }
 }

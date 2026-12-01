@@ -406,5 +406,225 @@
       "institution": "Higher Technological Institute Mayor Pedro Traversari (ISTPET)",
       "status": "Graduated / Professional Degree"
     }
-  ]
+  ],
+  "aboutPage": {
+    "seoTitle": "About — Anthony Pilatasig",
+    "seoDesc": "Full Stack developer and teacher in Quito, Ecuador. My story, how I work in a team and what I enjoy outside of code.",
+    "badge": "About",
+    "title": "Hi, I'm Anthony.",
+    "lead": "Full Stack developer and teacher in Quito. A calm person who likes to understand things well before building them.",
+    "storyTitle": "From video games to software people use every day",
+    "story": [
+      "I started programming out of curiosity: I wanted to understand how the video games I played worked. That curiosity still shapes how I work. Before writing code I try to understand the whole problem, and I prefer a simple solution the team can maintain over a clever one nobody understands later.",
+      "Since 2024 I've been a Full Stack developer on ISTPET's software team. Depending on what the project needs, I work on analysis, databases, backend, frontend or deployment, with .NET, Angular and React Native. Together with the team we build systems the institute uses every day, including the Mi ISTPET app, published on Google Play.",
+      "Since October 2025 I also teach in the Software Development program. Explaining a topic to someone who sees it for the first time forces me to understand it better, and it shows in how I write code: clear before impressive. At the same time I study Software Engineering at Universidad Politécnica Salesiana."
+    ],
+    "howTitle": "How I work",
+    "how": [
+      {
+        "title": "Context first",
+        "desc": "I read the existing code and data, legacy included, before proposing a change."
+      },
+      {
+        "title": "As a team, with review",
+        "desc": "I work with branches, pull requests and code review, so anyone on the team can pick up what I do."
+      },
+      {
+        "title": "Simple and maintainable",
+        "desc": "I use Clean Architecture or CQRS when the project needs it, not by habit, and back changes with tests."
+      },
+      {
+        "title": "Written down",
+        "desc": "What I learn becomes templates, guides or documented decisions the team can reuse."
+      }
+    ],
+    "timelineTitle": "Path so far",
+    "timeline": [
+      {
+        "period": "In progress",
+        "title": "Software Engineering",
+        "place": "Universidad Politécnica Salesiana",
+        "desc": "Studying the degree while working and teaching."
+      },
+      {
+        "period": "2025 – 2026",
+        "title": "\"AI-Assisted App Development\" course",
+        "place": "ISTPET Continuing Education",
+        "desc": "For 21 technical high-school students at Academia Militar General Miguel Iturralde."
+      },
+      {
+        "period": "Oct 2025 – present",
+        "title": "Part-time teacher",
+        "place": "ISTPET",
+        "desc": "Programming Fundamentals, OOP and Web Systems in the Software Development program."
+      },
+      {
+        "period": "May 2024 – present",
+        "title": "Full Stack Developer",
+        "place": "ISTPET",
+        "desc": "Institutional systems and the Mi ISTPET app, on a team that works with Git Flow, code review and CI/CD."
+      },
+      {
+        "period": "Mar 2022 – Mar 2023",
+        "title": "Mobile development intern",
+        "place": "UDET",
+        "desc": "My first professional experience: modules of a Xamarin (C#) app connected to REST services."
+      }
+    ],
+    "outsideTitle": "Outside of code",
+    "outside": "I'm a calm person and I enjoy simple things. I play Genshin Impact and Zenless Zone Zero, watch anime now and then, and almost always have music on. I also like reading, writing and drawing, and sometimes I stream on Twitch.",
+    "interests": [
+      "Video games",
+      "Music",
+      "Reading",
+      "Writing",
+      "Drawing",
+      "Anime"
+    ],
+    "twitchCta": "Visit my Twitch channel",
+    "facts": {
+      "location": "Location",
+      "localTime": "Local time",
+      "languages": "Languages",
+      "languagesValue": "Spanish (native) · English (B1)",
+      "role": "Role",
+      "roleValue": "Full Stack & teacher",
+      "education": "Education",
+      "educationValue": "Software Development Technologist",
+      "openTo": "Open to",
+      "openToValue": "Jobs, consulting and teaching"
+    },
+    "ctaTitle": "Want to see what I've built with the team?",
+    "ctaProjects": "See projects",
+    "ctaContact": "Get in touch"
+  },
+  "teachingPage": {
+    "seoTitle": "Teaching — Anthony Pilatasig",
+    "seoDesc": "Part-time teacher in ISTPET's Software Development program since October 2025: subjects by term, an AI development course and how I teach.",
+    "badge": "Teaching",
+    "title": "I teach programming with real cases.",
+    "lead": "Since October 2025 I've been a part-time teacher in ISTPET's Software Development program. I bring into the classroom what I do every day as a developer, so what students learn looks like working on a real team.",
+    "stats": [
+      {
+        "value": "Oct 2025",
+        "label": "Teaching since"
+      },
+      {
+        "value": "8",
+        "label": "Subjects taught"
+      },
+      {
+        "value": "21",
+        "label": "Students in the AI course"
+      }
+    ],
+    "periodsTitle": "Subjects I've taught",
+    "periodsIntro": "I'm assigned different subjects each term. Course materials are shared on the institute's LMS.",
+    "periods": [
+      {
+        "period": "Current term",
+        "subject": "Web Systems",
+        "desc": "Full web applications, with frontend, backend and database, built as team projects on GitHub.",
+        "tags": [
+          "Frontend",
+          "Backend",
+          "Databases"
+        ]
+      },
+      {
+        "period": "Apr – Sep 2026",
+        "subject": "Object-Oriented Programming",
+        "desc": "Classes, inheritance, polymorphism and interfaces in Java, with weekly group tutoring to review progress.",
+        "tags": [
+          "OOP",
+          "Java",
+          "Tutoring"
+        ]
+      },
+      {
+        "period": "Oct 2025 – Mar 2026",
+        "subject": "Programming Fundamentals",
+        "desc": "First year: logic, algorithms and Java, from control structures to arrays, strings and files. For example, in the lab we built a customer management system with arrays.",
+        "tags": [
+          "Java",
+          "Algorithms",
+          "Logic"
+        ]
+      },
+      {
+        "period": "Oct 2025 – Mar 2026",
+        "subject": "Substitute teacher",
+        "desc": "When a teacher left the program, I was assigned to cover their subjects: Business Intelligence, Software Quality and IT Auditing, Web Programming I and Database Management Systems I and II.",
+        "tags": [
+          "BI",
+          "Software quality",
+          "Web",
+          "Databases"
+        ]
+      }
+    ],
+    "courseTitle": "Continuing education",
+    "course": {
+      "name": "AI-Assisted App Development",
+      "org": "ISTPET Continuing Education · Academia Militar General Miguel Iturralde",
+      "period": "2025-2026 school year",
+      "desc": "I planned and taught a course for 21 senior students of a technical IT high-school program. They learned to use AI assistants with judgment: prompt engineering, HTML, CSS and JavaScript, consuming APIs and debugging, up to publishing and presenting a project of their own.",
+      "tags": [
+        "Generative AI",
+        "Prompt engineering",
+        "HTML · CSS · JS",
+        "GitHub"
+      ]
+    },
+    "flowTitle": "What a class looks like",
+    "flow": [
+      {
+        "title": "A real problem",
+        "desc": "We start with a concrete situation the topic helps solve."
+      },
+      {
+        "title": "The concept",
+        "desc": "I explain the idea with everyday examples and, when it helps, live code."
+      },
+      {
+        "title": "Guided practice",
+        "desc": "We solve an exercise together and discuss the most common mistakes."
+      },
+      {
+        "title": "Their own project",
+        "desc": "Each student or team applies the topic to an idea of their own, with AI as support."
+      },
+      {
+        "title": "Review on GitHub",
+        "desc": "I review the repository: progress, commits and how the work was shared."
+      }
+    ],
+    "evalTitle": "How I grade",
+    "evalIntro": "I prefer small, creative projects to memory tests. There's no single right answer: each student decides what to build within the topic.",
+    "evalCriteria": [
+      "The project solves the stated problem and works.",
+      "The idea is their own; if AI was used, the student explains how.",
+      "The GitHub history shows steady work and teamwork.",
+      "The student can explain their code and their decisions."
+    ],
+    "reposTitle": "Class repositories",
+    "reposIntro": "Public material I use in class. Student projects live in their own repositories.",
+    "repos": [
+      {
+        "name": "Programming Fundamentals",
+        "desc": "Logic and control-structure exercises worked through in class."
+      },
+      {
+        "name": "Object-Oriented Programming",
+        "desc": "Classes, inheritance, polymorphism and interfaces, step by step."
+      },
+      {
+        "name": "Practical exam: console Minesweeper",
+        "desc": "Example of a graded project: matrices and recursion in Java."
+      }
+    ],
+    "ctaTitle": "Looking for a teacher, a workshop or mentoring?",
+    "ctaDesc": "I can teach programming classes, Git and GitHub or AI-assisted development workshops, or support a team through its project.",
+    "ctaButton": "Get in touch"
+  }
 }
