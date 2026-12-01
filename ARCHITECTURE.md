@@ -94,6 +94,6 @@ export default defineConfig({
 
 Comando de compilación:
 ```bash
-npm run build
+pnpm run build
 ```
 Genera la carpeta `dist/` optimizada para producción.

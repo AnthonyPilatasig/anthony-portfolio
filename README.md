@@ -81,8 +81,8 @@ Este repositorio almacena una aplicación web interactiva diseñada bajo un arqu
 
 ### Requisitos Previos
 
-- **Node.js:** v18.0 o superior
-- **npm:** v9.0 o superior
+- **Node.js:** v22.12 o superior
+- **pnpm:** v12 o superior (`corepack enable` lo activa con la versión fijada en `package.json`)
 
 ### Pasos
 
@@ -95,24 +95,24 @@ Este repositorio almacena una aplicación web interactiva diseñada bajo un arqu
 2. **Instalar dependencias:**
 
    ```bash
-   npm install
+   pnpm install
    ```
 3. **Ejecutar el servidor de desarrollo:**
 
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
    Abre [http://localhost:5173](http://localhost:5173) en tu navegador.
 4. **Compilar para Producción:**
 
    ```bash
-   npm run build
+   pnpm run build
    ```
 5. **Previsualizar la build de producción:**
 
    ```bash
-   npm run preview
+   pnpm run preview
    ```
 
 ---
@@ -131,7 +131,7 @@ El casete solo reproduce el audio: el video de YouTube queda oculto.
 **Cuando cambies la playlist en Spotify:**
 
 ```bash
-npm run music:sync     # actualiza public/music/playlist.json
+pnpm run music:sync     # actualiza public/music/playlist.json
 git add public/music/playlist.json && git commit -m "chore(music): sync playlist"
 ```
 

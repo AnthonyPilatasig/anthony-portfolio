@@ -6,7 +6,7 @@
 // allowed). Length doesn't have to match; only hour-long compilations are skipped. If the
 // first search finds nothing, simpler queries are tried. Run it whenever the playlist changes:
 //
-//   npm run music:sync
+//   pnpm run music:sync
 //
 // Tracks already in playlist.json keep their YouTube video, so a wrong match can be fixed
 // by editing its `youtubeId` by hand — later runs won't overwrite it. To re-search a song,
