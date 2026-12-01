@@ -92,9 +92,6 @@ export default defineConfig({
       output: {
         // Vite 8 / Rolldown requiere función para manualChunks
         manualChunks: (id: string) => {
-          if (id.includes('node_modules/three') || id.includes('@react-three')) {
-            return 'three-vendor';
-          }
           if (id.includes('node_modules/framer-motion')) {
             return 'motion-vendor';
           }

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
   FiFolder, FiGithub, FiMonitor, FiSmartphone, FiCpu, FiX, FiExternalLink,
@@ -19,6 +20,16 @@ const screenshotsOf = (p: IProject): IProjectScreenshot[] =>
     : [{ url: p.image, title: p.title, caption: p.description }];
 
 const hasLink = (url?: string) => !!url && url !== '#';
+
+// Compare the real host, not a substring (CodeQL js/incomplete-url-substring-sanitization).
+const isGooglePlay = (url?: string) => {
+  if (!url) return false;
+  try {
+    return new URL(url).hostname === 'play.google.com';
+  } catch {
+    return false;
+  }
+};
 
 // ─── Lightbox ────────────────────────────────────────────────────────────────
 const Lightbox: React.FC<{ gallery: Gallery; onClose: () => void }> = ({ gallery, onClose }) => {
@@ -227,7 +238,7 @@ const ProjectLinks: React.FC<{ project: IProject }> = ({ project }) => (
     {hasLink(project.liveUrl) && (
       <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
         <FiExternalLink className="w-3.5 h-3.5" />
-        {project.liveUrl!.includes('play.google.com') ? 'Google Play' : 'Ver en vivo'}
+        {isGooglePlay(project.liveUrl) ? 'Google Play' : 'Ver en vivo'}
       </a>
     )}
     {hasLink(project.githubUrl) && (
@@ -240,36 +251,68 @@ const ProjectLinks: React.FC<{ project: IProject }> = ({ project }) => (
 );
 
 // ─── Compact project card ────────────────────────────────────────────────────
-const ProjectCard: React.FC<{ project: IProject; onOpen: (g: Gallery) => void; onDetails: () => void }> = ({ project, onOpen, onDetails }) => {
+type ProjectKind = { label: string; className: string };
+
+// Where the project comes from, shown as a badge on the image (like a status pill).
+const kindOf = (p: IProject): ProjectKind => {
+  if (isGooglePlay(p.liveUrl)) {
+    return { label: 'En Google Play', className: 'bg-emerald-500/90 text-white' };
+  }
+  if (/ISTPET|Instituto/i.test(p.client)) {
+    return { label: 'Sistema institucional', className: 'bg-[var(--brand-celeste)]/90 text-[#0D1117]' };
+  }
+  if (/Examen|Universidad/i.test(p.client)) {
+    return { label: 'Proyecto académico', className: 'bg-[var(--brand-gold)]/90 text-[#0D1117]' };
+  }
+  return { label: 'Proyecto personal', className: 'bg-black/70 text-white' };
+};
+
+// "Mi ISTPET — App Móvil Estudiantil (Google Play)" → name + short subtitle.
+const splitTitle = (title: string) => {
+  const [name, ...rest] = title.split(' — ');
+  return { name, subtitle: rest.join(' — ') };
+};
+
+const ProjectCard: React.FC<{
+  project: IProject;
+  priority: boolean;
+  onOpen: (g: Gallery) => void;
+  onDetails: () => void;
+}> = ({ project, priority, onOpen, onDetails }) => {
   const shots = screenshotsOf(project);
+  const kind = kindOf(project);
+  const { name, subtitle } = splitTitle(project.title);
   return (
-    <article className="glass-card flex flex-col overflow-hidden">
+    <article className="project-card glass-card flex h-full flex-col overflow-hidden">
       <button
         onClick={() => onOpen({ shots, index: 0 })}
-        className="relative block aspect-[16/9] overflow-hidden bg-[var(--theme-bg)]"
-        aria-label={`Ver capturas de ${project.title}`}
+        className="project-card__media relative block aspect-[16/9] overflow-hidden bg-[var(--theme-bg)]"
+        aria-label={`Ver capturas de ${name}`}
       >
         <img
           src={project.image}
           alt={project.title}
-          loading="lazy"
+          width={640}
+          height={360}
+          // The first cards are the largest thing on screen (LCP): load them right away.
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
-          className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+          className="w-full h-full object-cover object-top"
         />
-        <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[11px] text-white">
-          <FiImage className="w-3 h-3" /> {shots.length}
+        <span className={`absolute top-3 left-3 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm ${kind.className}`}>
+          {kind.label}
         </span>
-        {project.category === 'mobile' && (
-          <span className="absolute top-2 left-2 flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[11px] text-white">
-            <FiSmartphone className="w-3 h-3" /> App móvil
-          </span>
-        )}
+        <span className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[11px] text-white">
+          {project.category === 'mobile' ? <FiSmartphone className="w-3 h-3" /> : <FiImage className="w-3 h-3" />} {shots.length}
+        </span>
       </button>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="space-y-1">
-          <h3 className="text-base font-semibold leading-snug text-[var(--theme-ink)]">{project.title}</h3>
-          <p className="text-sm text-[var(--theme-ink-muted)] leading-relaxed line-clamp-2">{project.description}</p>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="space-y-1.5">
+          <h3 className="text-lg font-semibold leading-snug text-[var(--theme-ink)]">{name}</h3>
+          {subtitle && <p className="font-mono text-[11px] uppercase tracking-wide text-[var(--theme-accent)]">{subtitle}</p>}
+          <p className="text-sm text-[var(--theme-ink-muted)] leading-relaxed line-clamp-3">{project.description}</p>
         </div>
 
         {project.role && (
@@ -330,8 +373,21 @@ export const ProjectsPage: React.FC = () => {
       { key: 'mobile', label: 'Móvil', icon: <FiSmartphone className="w-3.5 h-3.5" /> },
       { key: 'desktop', label: 'Escritorio', icon: <FiCpu className="w-3.5 h-3.5" /> },
     ];
-    return all.filter((c) => c.key === 'all' || projects.some((p) => p.category === c.key));
+    return all
+      .map((c) => ({ ...c, count: c.key === 'all' ? projects.length : projects.filter((p) => p.category === c.key).length }))
+      .filter((c) => c.count > 0);
   }, [projects, t]);
+
+  // Switching filters morphs the grid with the View Transitions API when the browser has it
+  // (same idea as the reference portfolio); otherwise it just swaps instantly.
+  const selectCategory = useCallback((key: ProjectCategory) => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof document.startViewTransition !== 'function' || reduce) {
+      setActiveCategory(key);
+      return;
+    }
+    document.startViewTransition(() => flushSync(() => setActiveCategory(key)));
+  }, []);
 
   // Work projects with real (fake-data) screenshots first, then the rest.
   const visible = (activeCategory === 'all' ? projects : projects.filter((p) => p.category === activeCategory))
@@ -345,7 +401,7 @@ export const ProjectsPage: React.FC = () => {
         description="Sistemas institucionales, una app publicada en Google Play y proyectos personales: mi rol, lo que construí y el resultado."
       />
 
-      <header className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <header className="mb-10 space-y-6">
         <div className="max-w-2xl">
           <span className="section-index">{t('projects.badge')}</span>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-[var(--theme-ink)]">Lo que he construido</h1>
@@ -361,23 +417,27 @@ export const ProjectsPage: React.FC = () => {
               key={cat.key}
               role="tab"
               aria-selected={activeCategory === cat.key}
-              onClick={() => setActiveCategory(cat.key)}
+              onClick={() => selectCategory(cat.key)}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm transition-colors ${
                 activeCategory === cat.key
-                  ? 'bg-[var(--theme-accent)] text-white shadow-sm'
+                  ? 'bg-[var(--theme-accent)] text-[var(--theme-on-accent)] shadow-sm'
                   : 'glass-pill text-[var(--theme-ink-muted)] hover:text-[var(--theme-ink)]'
               }`}
             >
               {cat.icon}
               {cat.label}
+              <span className={`font-mono text-[11px] ${activeCategory === cat.key ? 'opacity-80' : 'opacity-60'}`}>{cat.count}</span>
             </button>
           ))}
         </div>
       </header>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-        {visible.map((p) => (
-          <ProjectCard key={p.id} project={p} onOpen={setGallery} onDetails={() => setDetails(p)} />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {visible.map((p, i) => (
+          // Each card gets a view-transition name so it glides to its new spot when filtering.
+          <div key={p.id} className="reveal-on-scroll" style={{ viewTransitionName: `project-${p.id}` }}>
+            <ProjectCard project={p} priority={i < 2} onOpen={setGallery} onDetails={() => setDetails(p)} />
+          </div>
         ))}
       </div>
 

@@ -550,7 +550,7 @@ export const portfolioData: IPortfolioData = {
       ],
       ndaDisclaimer: "Proyecto personal de código abierto con demostración algorítmica.",
       metrics: ["POO Pura & Swing", "Polimorfismo Dinámico", "Custom Painting", "LIFO Stacks"],
-      image: asset("assets/projects/buscaminas_preview.webp"),
+      image: asset("assets/projects/rpg_journey_cover.svg"),
       technologies: ["Java", "Swing", "POO Avanzada", "Polimorfismo", "Estructuras de Datos"],
       architectureBadges: ["Game Dev POO", "Decoupled Architecture", "Java Swing", "FSM Engine"],
       liveUrl: "#",
