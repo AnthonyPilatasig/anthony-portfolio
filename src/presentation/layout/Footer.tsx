@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { FiGithub, FiLinkedin, FiMail, FiCopy, FiCheck, FiDownload } from 'react-icons/fi';
 import { SiTwitch } from 'react-icons/si';
+import { useTranslation } from 'react-i18next';
 import { getPortfolioData } from '@application/useCases/portfolio/getPortfolioData';
+import { BrandMotto, BrandSeal } from '@presentation/components/brand/BrandSeal';
 
 export const Footer: React.FC = () => {
+  const { t } = useTranslation();
   const { personal } = getPortfolioData();
   const [copied, setCopied] = useState(false);
 
@@ -23,13 +26,7 @@ export const Footer: React.FC = () => {
         {/* Identity */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <img
-              src={personal.avatar}
-              alt={personal.name}
-              loading="lazy"
-              decoding="async"
-              className="w-9 h-9 rounded-full object-cover border border-[var(--theme-border-strong)]"
-            />
+            <BrandSeal className="w-10 h-10 text-[var(--theme-ink)] shrink-0" />
             <div>
               <p className="text-xs font-mono font-bold text-[var(--theme-ink)] tracking-widest uppercase">
                 {personal.name}
@@ -37,6 +34,11 @@ export const Footer: React.FC = () => {
               <p className="text-[10px] font-mono text-[var(--theme-accent)] font-medium">{personal.title}</p>
             </div>
           </div>
+          <BrandMotto
+            className="text-base text-[var(--theme-ink)]"
+            text={t('brand.mottoText')}
+            highlight={t('brand.mottoHighlight')}
+          />
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
             <span className="text-[11px] font-mono text-[var(--theme-ink-muted)]">{personal.status}</span>
@@ -114,8 +116,9 @@ export const Footer: React.FC = () => {
         <p className="text-[10px] font-mono text-[var(--theme-ink-muted)] tracking-wider">
           {personal.name} © {new Date().getFullYear()} — Todos los derechos reservados.
         </p>
-        <p className="text-[10px] font-mono text-[var(--theme-ink-muted)]">
-          Diseñado y desarrollado por Anthony Pilatasig · Quito, Ecuador
+        <p className="flex items-center gap-2 text-[10px] font-mono text-[var(--theme-ink-muted)] tracking-wider">
+          <BrandSeal className="w-4 h-4 text-[var(--theme-ink)]" />
+          {t('brand.designedBy')}
         </p>
       </div>
     </footer>

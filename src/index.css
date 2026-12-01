@@ -6,6 +6,7 @@
   --font-display: 'Inter', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --font-brand-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
   /* Color primitives */
   --color-accent-blue: #2563EB;
@@ -30,6 +31,10 @@
   --theme-accent-glow: rgba(37, 99, 235, 0.15);
   --theme-border: #E2E8F0;
   --theme-border-strong: #CBD5E1;
+  /* Personal brand (docs/marca): light-background variants */
+  --brand-gold: #B8892E;
+  --brand-celeste: #3A8FB0;
+  --brand-crimson: #B84040;
   /* Aurora + glass */
   --glass-bg: rgba(255, 255, 255, 0.55);
   --glass-bg-mobile: rgba(255, 255, 255, 0.78);
@@ -56,6 +61,9 @@ html.dark {
   --theme-accent-glow: rgba(56, 189, 248, 0.18);
   --theme-border: #1E2336;
   --theme-border-strong: #2B324D;
+  --brand-gold: #D4A853;
+  --brand-celeste: #5BB5D5;
+  --brand-crimson: #C94A4A;
   --glass-bg: rgba(20, 24, 40, 0.45);
   --glass-bg-mobile: rgba(20, 24, 40, 0.72);
   --glass-bg-solid: rgba(17, 20, 32, 0.94);
@@ -469,4 +477,10 @@ a.glass-card:hover,
 .ondas-wave { will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
   .canales-breathe { animation: none; }
+}
+
+/* Brand motto typeface (Instrument Serif Italic) */
+.font-brand-serif {
+  font-family: var(--font-brand-serif);
+  font-weight: 400;
 }

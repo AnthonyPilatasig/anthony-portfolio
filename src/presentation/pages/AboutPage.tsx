@@ -100,8 +100,21 @@ export const AboutPage: React.FC = () => {
             initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} variants={fadeUp}
             className="glass-card p-6 space-y-4"
           >
-            <h2 className="text-xl font-semibold text-[var(--theme-ink)]">{t('aboutPage.outsideTitle')}</h2>
-            <p className="text-sm text-[var(--theme-ink-muted)] leading-relaxed">{t('aboutPage.outside')}</p>
+            <div className="flex items-start gap-5">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/brand/personaje-pixel.webp`}
+                alt={t('aboutPage.pixelAlt')}
+                width={112}
+                height={112}
+                loading="lazy"
+                decoding="async"
+                className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0 border border-[var(--theme-border-strong)] [image-rendering:pixelated]"
+              />
+              <div className="space-y-2">
+                <h2 className="text-xl font-semibold text-[var(--theme-ink)]">{t('aboutPage.outsideTitle')}</h2>
+                <p className="text-sm text-[var(--theme-ink-muted)] leading-relaxed">{t('aboutPage.outside')}</p>
+              </div>
+            </div>
             <ul className="flex flex-wrap gap-1.5" aria-label={t('aboutPage.outsideTitle')}>
               {interests.map((i) => <li key={i} className="badge text-[11px]">{i}</li>)}
             </ul>

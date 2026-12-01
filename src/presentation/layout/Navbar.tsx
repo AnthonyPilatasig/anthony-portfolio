@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BrandSeal } from '@presentation/components/brand/BrandSeal';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
@@ -57,9 +58,7 @@ export const Navbar: React.FC = () => {
           onClick={() => setMobileMenuOpen(false)}
           className="flex items-center gap-2 group"
         >
-          <span className="font-mono font-bold text-sm text-[var(--theme-ink)] group-hover:text-[var(--theme-accent)] transition-colors">
-            AP
-          </span>
+          <BrandSeal className="w-7 h-7 text-[var(--theme-ink)] transition-transform group-hover:rotate-[-8deg]" title="AP" />
           <span className="hidden sm:block text-xs font-mono text-[var(--theme-ink-muted)] group-hover:text-[var(--theme-ink)] transition-colors">
             Anthony Pilatasig
           </span>
