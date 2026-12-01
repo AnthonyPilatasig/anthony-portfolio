@@ -1,4 +1,4 @@
-import { useEffect, type FC } from 'react';
+import { lazy, Suspense, useEffect, useState, type FC } from 'react';
 import { BrowserRouter as Router, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { prefersRichMotion } from '@presentation/utils/motion';
@@ -6,7 +6,6 @@ import { Navbar } from '@presentation/layout/Navbar';
 import { Footer } from '@presentation/layout/Footer';
 import { SEO } from '@presentation/components/ui/SEO';
 import { ScrollToTop } from '@presentation/components/ui/ScrollToTop';
-import { GlobalAudioPlayer } from '@presentation/features/audio-player/GlobalAudioPlayer';
 import { AppRouter } from './routes/AppRouter';
 
 // /console needs a cross-origin-isolated document for its WASM cores, but that same
@@ -29,11 +28,36 @@ const ConsoleIsolationGuard: FC = () => {
   return null;
 };
 
+// The music player is optional, so its code loads in its own chunk once the page is idle
+// instead of delaying the first paint of the actual content.
+const GlobalAudioPlayer = lazy(() =>
+  import('@presentation/features/audio-player/GlobalAudioPlayer').then((m) => ({ default: m.GlobalAudioPlayer }))
+);
+
+const useWhenIdle = (): boolean => {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(() => setIdle(true), { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(() => setIdle(true), 1500);
+    return () => clearTimeout(id);
+  }, []);
+  return idle;
+};
+
 // The music player lives outside /console: that route is isolated (see above) and
 // covers the whole screen anyway.
 const PlayerOutsideConsole: FC = () => {
   const { pathname } = useLocation();
-  return pathname === '/console' ? null : <GlobalAudioPlayer />;
+  const idle = useWhenIdle();
+  if (pathname === '/console' || !idle) return null;
+  return (
+    <Suspense fallback={null}>
+      <GlobalAudioPlayer />
+    </Suspense>
+  );
 };
 
 // Phones and low-end CPUs keep fades but skip slide/scale entrance animations, which

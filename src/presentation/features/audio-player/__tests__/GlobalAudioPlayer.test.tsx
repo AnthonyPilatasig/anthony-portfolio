@@ -67,6 +67,17 @@ describe('GlobalAudioPlayer', () => {
       expect(screen.getByRole('button', { name: /canción siguiente/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /canción anterior/i })).toBeInTheDocument();
     });
+
+    it('no carga el reproductor de YouTube hasta que el visitante interactúa', async () => {
+      mockPlaylistResponse(playlist);
+      render(<GlobalAudioPlayer />);
+      await screen.findByText('Canción de prueba');
+      const hasYouTubeScript = () => !!document.querySelector('script[src*="youtube.com/iframe_api"]');
+      expect(hasYouTubeScript()).toBe(false);
+
+      fireEvent.pointerEnter(screen.getByRole('complementary', { name: /reproductor de música/i }));
+      expect(hasYouTubeScript()).toBe(true);
+    });
   });
 
   it('formatea la URL de embed con el ID de la playlist de Anthony', () => {

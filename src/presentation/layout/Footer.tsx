@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
             className="flex items-center gap-2 text-xs font-mono text-[var(--theme-ink-muted)] hover:text-[var(--theme-ink)] transition-colors group"
           >
             <FiLinkedin className="w-4 h-4 text-[var(--theme-accent)]" />
-            <span className="group-hover:underline">LinkedIn Profile</span>
+            <span className="group-hover:underline">LinkedIn</span>
           </a>
           <a
             href={personal.twitch}
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
             className="flex items-center gap-2 text-xs font-mono text-[var(--theme-ink-muted)] hover:text-[#9146FF] transition-colors group"
           >
             <SiTwitch className="w-4 h-4 text-[#9146FF]" />
-            <span className="group-hover:underline">Twitch Stream</span>
+            <span className="group-hover:underline">Twitch</span>
           </a>
           <button
             onClick={handleCopyEmail}
@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
             className="flex items-center gap-2 text-xs font-mono text-[var(--theme-ink-muted)] hover:text-[var(--theme-ink)] transition-colors group"
           >
             <FiDownload className="w-4 h-4 text-[var(--theme-accent)]" />
-            <span className="group-hover:underline">Descargar CV Oficial (PDF)</span>
+            <span className="group-hover:underline">Descargar CV (PDF)</span>
           </a>
           <p className="text-[11px] font-mono text-[var(--theme-ink-muted)] leading-relaxed pt-2">
             Desarrollado con React 19, TypeScript,<br/>
@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
           {personal.name} © {new Date().getFullYear()} — Todos los derechos reservados.
         </p>
         <p className="text-[10px] font-mono text-[var(--theme-ink-muted)]">
-          Diseñado &amp; Desarrollado por Anthony Pilatasig · Quito, Ecuador
+          Diseñado y desarrollado por Anthony Pilatasig · Quito, Ecuador
         </p>
       </div>
     </footer>

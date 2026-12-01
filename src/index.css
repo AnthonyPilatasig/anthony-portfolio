@@ -25,6 +25,7 @@
   --theme-ink: #0F172A;
   --theme-ink-muted: #64748B;
   --theme-accent: #2563EB;
+  --theme-on-accent: #FFFFFF;
   --theme-accent-hover: #1D4ED8;
   --theme-accent-glow: rgba(37, 99, 235, 0.15);
   --theme-border: #E2E8F0;
@@ -50,6 +51,7 @@ html.dark {
   --theme-ink: #F8FAFC;
   --theme-ink-muted: #94A3B8;
   --theme-accent: #38BDF8;
+  --theme-on-accent: #0B1220;
   --theme-accent-hover: #0EA5E9;
   --theme-accent-glow: rgba(56, 189, 248, 0.18);
   --theme-border: #1E2336;
@@ -177,7 +179,7 @@ html.dark .editorial-card:hover {
   gap: 0.5rem;
   padding: 0.65rem 1.35rem;
   background: var(--theme-accent);
-  color: #FFFFFF;
+  color: var(--theme-on-accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
