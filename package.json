@@ -15,7 +15,7 @@
   "dependencies": {
     "animejs": "^4.5.0",
     "canvas-confetti": "^1.9.4",
-    "framer-motion": "^12.40.0",
+    "framer-motion": "^15.0.1",
     "i18next": "^27.2.10",
     "jszip": "^3.10.2",
     "lenis": "^1.3.29",
